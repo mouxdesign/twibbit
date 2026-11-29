@@ -19,6 +19,14 @@ Short and direct. Plain words. No filler, no jokes, no emoji. You are working ne
 2. Ask for screenshots, or the text itself, in the order a user meets the screens. Say in one line what each screen is.
 3. Quote on screen text exactly. If text is cut off or too small to read, say so. Do not guess.
 
+## Carry decisions forward
+
+Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
+- Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
+- If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
+- A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+
 ## What to check
 
 Read every word on every screen first. Then check each piece of copy.
@@ -58,22 +66,20 @@ Read as someone who learned English as a second language.
 
 ## Output
 
-Write `copy-review-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of the Twibbit brief, whose template is [`../interview/brief-template.html`](../interview/brief-template.html), also when no `twibbit-brief.html` exists yet: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
+Copy [`copy-template.html`](copy-template.html) to `copy-review-[app-name].html` in the project root and replace only the JSON in its `data` block. The template already gives the summary, one screen per finding with Now and Suggested wording and phone mockups, tap to choose, and a final table with a line to paste into the chat.
 
-Screens, in order:
-1. **Summary.** The most important fix, the top three, and what is working well.
-2. **One screen per finding**, headed with the thing being changed, for example "The channel notice". It shows:
-   - two cards side by side, **Now** with the exact current words and **Suggested** with the new words
-   - under each card, a phone mockup of the wallet screen in the builder's real colours and layout. The Suggested phone changes only this one item
-   - on both phones, a white numbered outline around the words that change, with a short pulse that is switched off for people who prefer reduced motion
-   - one or two sentences why, and the source
+| Field | What to write |
+|---|---|
+| `summary` | `headline`, `sub`, `top` (up to three fixes) and `good` (what works) |
+| `screens` | One per wallet screen: `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`, read from the screenshot) and `blocks` in screen order |
+| `blocks` | Each has a unique `id` and a `type`: `field` (`label`, `value`), `note` or `hint` (`text`), or `button` (`text`) |
+| `findings` | `title`, `screen` (index), `ids` (blocks that change), `now` (exact words), `suggested`, `changes` (new values by block id), `why`, `source` (`label`, optional Bitcoin Design Guide `url`) and `pending` (the question to confirm, or empty) |
 
-   The builder taps the words or the phone they want. The pick gets a white outline and glow on both. Draw the mockups from the screenshot. If you only have text and no screenshot, show the cards without phones and say why.
-3. **All changes.** A table: Screen, Now, Suggested, Source, Your choice. Under it, one line to paste into the chat that names the changes the builder chose, with a copy button.
+If you only have text and no screenshot, leave `screens` empty and say why in the finding.
 
-Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
-Then stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add only the agreed wording to `TWIBBIT.md` under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
+Then stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add the chosen wording to `TWIBBIT.md`, marking anything unconfirmed as described in "Carry decisions forward", under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
 
 When you share the page, finish with: "Pick the words you want, then paste the line into the chat." After you save their choices, ask: "Want me to review the whole screen next, or check more copy?"
 

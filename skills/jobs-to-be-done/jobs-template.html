@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+Twibbit jobs to be done template.
+Replace only the sample JSON in the <script id="data"> block. Change nothing else. One file, no
+external requests. Inside the JSON write every "<" as the six characters \u003c.
+The fields are explained in SKILL.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twibbit jobs to be done</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#0a0a0a;color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:100%;max-width:920px;padding:72px 18px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+button{font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;border:0;border-radius:999px;padding:14px 30px;background:#eeeee8;color:#111;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.back{position:fixed;top:14px;left:16px;background:none;color:#a3a3aa;padding:8px 12px;font-size:14px}
+.dots{display:flex;gap:6px;margin-bottom:8px}.dots i{width:34px;height:4px;border-radius:2px;background:#333;overflow:hidden}.dots b{display:block;height:100%;background:#eeeee8}
+.where{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8a92;margin-bottom:14px}
+h1{font:400 clamp(34px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 8px}.sub{color:#a3a3aa;margin:0 0 28px;font-size:16px}.foot{margin-top:30px}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.list{width:100%;max-width:520px;text-align:left}.ans{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:#161618;color:#fff;border:1.5px solid transparent;border-radius:18px;padding:16px 20px;margin-bottom:10px;text-align:left}.ans small{display:block;color:#8a8a92;font-weight:500;font-size:13px}.ans em{font-style:normal;font-size:12px;color:#8a8a92;white-space:nowrap}.ans.flag{border-color:#eeeee8}.ans.flag em{color:#fff}
+.card{width:100%;max-width:460px;background:#161618;border:1.5px solid #eeeee8;border-radius:28px;overflow:hidden}.pick{display:grid;gap:6px;justify-items:center;width:100%;background:none;color:#fff;border-radius:0;padding:28px}.pick strong{font-size:26px}.pick span{color:#a3a3aa;font-weight:500}.pick .badge{font-size:12px;font-weight:600;color:#111;background:#eeeee8;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.say{margin:0 18px 18px;background:#000;border:1px dashed #555;border-radius:16px;padding:16px;display:grid;gap:10px;justify-items:center}.say small{color:#8a8a92;font-size:12px}.say code{font:18px ui-monospace,Menlo,monospace;user-select:all;overflow-wrap:anywhere}
+.or{color:#8a8a92;font-size:13px;margin:22px 0 0}.tiles{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}.tile{width:148px;min-height:96px;border-radius:20px;background:#161618;color:#fff;font-size:15px;padding:10px;border:1.5px solid transparent}.tile small{display:block;color:#8a8a92;font-weight:500;margin-top:4px}.tile[aria-expanded=true]{border-color:#eeeee8}.extra{margin-top:14px;width:100%;max-width:460px}.extra .say{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.list{max-width:640px}.row{background:#161618;border-radius:18px;padding:16px 20px;margin-bottom:10px;text-align:left}.row small{display:block;color:#8a8a92;font-size:13px}
+.duo,.stage{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;width:100%}.stage{align-items:center}.col{flex:1;min-width:270px;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.opt{width:100%;background:#161618;color:#fff;border-radius:24px;padding:24px;border:1.5px solid transparent;text-align:left;display:grid;gap:10px;align-content:start;flex:1 0 auto}.opt small{color:#8a8a92;text-transform:uppercase;letter-spacing:.1em;font-size:11px}.opt q{font:22px/1.35 Georgia,serif}.opt.sel,.n.sel{border-color:#eeeee8}
+.ph{width:270px;min-height:560px;border:7px solid #29292d;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;text-align:left;font-size:12.5px;padding:0;flex:none}button.ph{border-radius:40px;font-weight:400}.ph.sel{border-color:#eeeee8;box-shadow:0 0 36px rgba(255,255,255,.22)}
+.top{display:block;padding:40px 16px 14px;font-weight:600;font-size:17px}.bd{display:block;padding:4px 14px;flex:1}.f{display:grid;grid-template-columns:104px 1fr;gap:6px;align-items:center;min-height:52px;border-bottom:1px solid rgba(127,127,135,.35)}.f b{font-weight:600}.nt{display:block;margin:12px 0;line-height:1.45;padding:6px 4px}.hint{display:block;margin:6px 0;line-height:1.4;font-size:11.5px}.bt{display:grid;place-items:center;margin:10px 14px 22px;min-height:44px;border-radius:24px;font-weight:700}
+.hl{outline:2px solid currentColor;outline-offset:3px;border-radius:6px;position:relative}.hl:after{content:attr(data-n);position:absolute;top:-11px;right:-8px;width:20px;height:20px;border-radius:50%;background:#fff;color:#111;box-shadow:0 0 0 1px #111;font:700 11px/20px sans-serif;text-align:center}
+.notes{width:320px;display:grid;gap:10px;text-align:left}.n{background:#161618;color:#fff;border:1.5px solid transparent;border-radius:16px;padding:14px 16px;text-align:left;font-weight:500;font-size:15px}.n small{display:block;color:#a3a3aa;margin-top:5px;font-weight:400}
+.tagp{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:#eeeee8;color:#111;margin-right:8px}.src{display:inline-block;background:#2c2c30;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:#e8e8ec;text-decoration:none;margin:0 6px 6px 0}a.src{background:#eeeee8;color:#111}.pend{display:block;border:1px dashed #8a8a92;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13px;color:#e8e8ec}
+.seg{display:inline-flex;gap:4px;background:#161618;border-radius:999px;padding:4px;margin-bottom:18px}.seg button{background:none;color:#a3a3aa;padding:9px 22px;font-size:14px}.seg button.sel{background:#38383d;color:#fff}
+.ch{width:100%;max-width:660px;text-align:left;margin-top:24px}.item{border-top:1px solid #29292d;padding:16px 0}.item p{margin:6px 0 10px;color:#a3a3aa}.item q{display:block;font:19px/1.35 Georgia,serif;margin-bottom:10px}h2{font:400 26px Georgia,serif;margin:24px 0 8px}
+.scroll{width:100%;overflow-x:auto;display:flex;justify-content:center}table{border-collapse:collapse;width:100%;max-width:760px;text-align:left;font-size:14px}td,th{border-top:1px solid #333;padding:11px 8px;vertical-align:top}th{color:#8a8a92;font-weight:500}.Pass{color:#6fdc8c;font-weight:700}.Fail{color:#ff7a7a;font-weight:700}
+.gimg{width:260px;border-radius:30px;border:7px solid #29292d;display:block}.gc{max-width:280px;text-align:left}.gc li{color:#a3a3aa;margin-bottom:6px}.cr,.foot2{font-size:12px;color:#8a8a92}.hyp{margin-top:18px;border:1px dashed #666;border-radius:999px;padding:5px 14px;font-size:12px;color:#c9c9d0}details{background:#161618;border-radius:16px;padding:14px 18px;margin-bottom:10px;text-align:left}summary{cursor:pointer;font-weight:600}</style>
+</head>
+<body>
+<main id="app"><div id="fallback"><h1>Twibbit jobs to be done</h1><p class="sub">If the buttons do not appear, open this file in your browser.</p></div></main>
+<script type="application/json" id="data">
+{
+ "hypothesis": true,
+ "core": {
+  "headline": "Sample core finding",
+  "sub": "Sample line."
+ },
+ "screens": [
+  {
+   "name": "Receive",
+   "headline": "Sample screen",
+   "isNew": false,
+   "today": {
+    "title": "Receive",
+    "theme": {
+     "bg": "#151314",
+     "text": "#ffffff",
+     "header": "#555555",
+     "headerText": "#ffffff",
+     "label": "#cccccc",
+     "muted": "#a3a3aa",
+     "button": "#eeeee8",
+     "buttonText": "#111111"
+    },
+    "blocks": [
+     {
+      "id": "amount",
+      "type": "field",
+      "label": "Amount",
+      "value": "0"
+     },
+     {
+      "id": "note",
+      "type": "note",
+      "text": "Sample notice."
+     },
+     {
+      "id": "button",
+      "type": "button",
+      "text": ""
+     }
+    ]
+   },
+   "proposed": {
+    "title": "Receive",
+    "theme": {
+     "bg": "#151314",
+     "text": "#ffffff",
+     "header": "#555555",
+     "headerText": "#ffffff",
+     "label": "#cccccc",
+     "muted": "#a3a3aa",
+     "button": "#eeeee8",
+     "buttonText": "#111111"
+    },
+    "blocks": [
+     {
+      "id": "amount",
+      "type": "field",
+      "label": "Amount",
+      "value": "0"
+     },
+     {
+      "id": "note",
+      "type": "note",
+      "text": "Sample proposal [confirm]."
+     },
+     {
+      "id": "button",
+      "type": "button",
+      "text": "Continue"
+     }
+    ]
+   },
+   "jobs": [
+    {
+     "n": 1,
+     "priority": "Critical",
+     "title": "Sample job",
+     "text": "Sample line.",
+     "ids": [
+      "note"
+     ]
+    }
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "n": 1,
+   "short": "Sample job",
+   "statement": "Help me do something so that outcome.",
+   "priority": "Critical",
+   "evidence": "Person A",
+   "insight": "Sample insight.",
+   "forces": "Push",
+   "requirements": [
+    "show a sample."
+   ]
+  }
+ ],
+ "interviews": [
+  {
+   "name": "Person A",
+   "who": "Sample",
+   "lines": [
+    "R: Question",
+    "P: Answer"
+   ]
+  }
+ ]
+}
+</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),app=document.getElementById("app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),col=v=>String(v??"").replace(/[;<>{}"]/g,"");
+const url=u=>/^https:\/\/bitcoin\.design\//.test(u||"")?u:"";
+const src=s=>url(s.url)?`<a class="src" href="${esc(s.url)}">${esc(s.label)} ↗</a>`:`<span class="src">${esc(s.label)}</span>`;
+const pend=t=>t?`<span class="pend">To confirm: ${esc(t)}</span>`:"";
+const list=a=>(a||[]).map(x=>`<div class="row">${esc(x)}</div>`).join("");
+/* phone(screen, marks, changes): marks maps a block id to its number */
+function phone(S,marks={},changes={},tag="div",attr=""){const t=S.theme||{};
+ const m=id=>marks[id]?` hl" data-n="${esc(marks[id])}`:"";
+ const blocks=(S.blocks||[]).map(b=>Object.assign({},b,changes[b.id]||{}));
+ const body=blocks.filter(b=>b.type!="button").map(b=>b.type=="field"?`<span class="f${m(b.id)}"><b style="color:${col(t.label)}">${esc(b.label)}</b><span style="color:${col(t.muted)}">${esc(b.value)}</span></span>`:`<span class="${b.type=="hint"?"hint":"nt"}${m(b.id)}">${esc(b.text)}</span>`).join("");
+ const bt=blocks.filter(b=>b.type=="button").map(b=>`<span class="bt${m(b.id)}" style="background:${col(t.button)};color:${col(t.buttonText)}">${esc(b.text||"◌")}</span>`).join("");
+ return `<${tag} class="ph" ${attr} style="background:${col(t.bg)};color:${col(t.text)}"><span class="top" style="background:${col(t.header)};color:${col(t.headerText)}">← &nbsp;${esc(S.title)}</span><span class="bd">${body}</span>${bt}</${tag}>`}
+const marksFor=(ids,n)=>Object.fromEntries((ids||[]).map(i=>[i,n]));
+let s=0;const S={};
+function show(move){const P=pages(),p=P[s];
+ app.innerHTML=(s?`<button class="back" data-go="${s-1}">← Back</button>`:"")+`<div class="dots">${P.map((x,i)=>`<i style="width:${Math.max(8,Math.min(34,300/P.length))}px"><b style="width:${i<=s?100:0}%"></b></i>`).join("")}</div><div class="where">${esc(p.where)}</div><h1>${esc(p.h)}</h1><p class="sub">${esc(p.sub||"")}</p>${p.body}<div class="foot"><button data-go="${s<P.length-1?s+1:0}">${esc(p.next||(s<P.length-1?"Next":"Back to the start"))}</button></div>${D.hypothesis?'<span class="hyp">Hypothesis, not tested. Simulated interviews.</span>':""}`;
+ if(move)[...app.children].forEach(c=>{if(!c.classList.contains("back"))c.classList.add("rise")})}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.go!==undefined){s=+d.go;show(true);scrollTo(0,0)}else if(d.set){const[k,v]=d.set.split("=");S[k]=isNaN(+v)?v:+v;show()}else if(d.copy!==undefined){const a=document.createElement("textarea");a.value=d.copy;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();b.textContent=ok?"Copied ✓":"Select the words and copy"}});
+function pages(){const out=[{where:"Core finding",h:D.core.headline,sub:D.core.sub,next:"See the jobs on your screens",body:""}];
+ D.screens.forEach((x,i)=>{const k="j"+i,vk="v"+i,j=S[k]||x.jobs[0].n,v=S[vk]===undefined?1:S[vk],cur=x.jobs.find(o=>o.n==j)||x.jobs[0];
+ out.push({where:x.name,h:x.headline,sub:x.isNew?"New design. We have not seen this screen.":"Tap a job to find it.",body:`${x.today?`<div class="seg"><button class="${v?"":"sel"}" data-set="${vk}=0">Today</button><button class="${v?"sel":""}" data-set="${vk}=1">With the jobs</button></div>`:""}<div class="stage">${phone(v||!x.today?x.proposed:x.today,v?marksFor(cur.ids,cur.n):{})}<div class="notes">${x.jobs.map(o=>`<button class="n${o.n==cur.n?" sel":""}" data-set="${k}=${o.n}"><span class="tagp">${esc(o.priority)}</span>Job ${esc(o.n)}. ${esc(o.title)}<small>${esc(o.text)}</small></button>`).join("")}</div></div>`})});
+ out.push({where:"Jobs and requirements",h:"What to build",body:`<div class="ch">${D.jobs.map(o=>`<details><summary><span class="tagp">${esc(o.priority)}</span>Job ${esc(o.n)}. ${esc(o.short)}</summary><p><q>${esc(o.statement)}</q></p><p>${esc(o.insight)} Forces: ${esc(o.forces)}. Evidence: ${esc(o.evidence)}.</p><ul>${o.requirements.map(r=>`<li>The application must ${esc(r)}</li>`).join("")}</ul></details>`).join("")}</div><div class="scroll"><table><tr><th>Job</th><th>In short</th><th>Evidence from</th><th>Priority</th></tr>${D.jobs.map(o=>`<tr><td>${esc(o.n)}</td><td>${esc(o.short)}</td><td>${esc(o.evidence)}</td><td>${esc(o.priority)}</td></tr>`).join("")}</table></div>`});
+ out.push({where:"Interviews",h:D.hypothesis?"Simulated people":"Your interviews",sub:"Tap a name to read it.",body:`<div class="ch">${D.interviews.map(p=>`<details><summary>${esc(p.name)} · ${esc(p.who)}</summary>${p.lines.map(l=>`<p>${esc(l)}</p>`).join("")}</details>`).join("")}</div>`});return out}
+show(true);
+</script>
+</body>
+</html>

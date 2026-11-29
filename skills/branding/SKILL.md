@@ -18,6 +18,14 @@ Short and direct. Plain words. No filler, no jokes, no emoji. Screen copy inside
 3. Ask in one message: what must stay (name, logo, colour), and any brand they admire. Then ask: "Please attach screenshots of the brands you like." Wait. If they have none, continue without them.
 4. Look at the screenshots and say in a few lines which qualities you take from them, such as type size, spacing, card shape, light or dark, and buttons. Borrow qualities only. Never copy another brand's logo, artwork, set of colours, wording or layout.
 
+## Carry decisions forward
+
+Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
+- Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
+- If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
+- A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+
 ## Design three directions
 
 Make them far apart. Three colour swaps are not enough. Each has:
