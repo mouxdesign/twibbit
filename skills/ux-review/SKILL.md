@@ -42,7 +42,7 @@ Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
 - Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
 - If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
 - A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
-- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, starting with the skill's name ("UX review:", "Copy:", "Jobs to be done:" or "Branding:"), and mark the related line "(pending)". When the builder answers, update the line and remove the question.
 
 ## The 10 principles
 
@@ -82,25 +82,27 @@ Run these on every screen, after reading the words. Each result is Pass, Fail or
 
 Calculate contrast with the WCAG formula, using code if your tool can run it. Do not estimate a ratio by eye. If you cannot read the colours or calculate, the result is Cannot tell.
 
-In the review, add a table headed "Checks" to the fix screen, below the numbered changes, with Check, Before, After and a short detail. A Fail that matters becomes a numbered change. Give it a source from the list in "Sources": the matching principle, or "AI suggestion". For contrast, say in the text that the limit is WCAG AA.
+In the review, add a table headed "Checks" to the fix screen, below the numbered changes, with Check, Before, After and a short detail. A Fail that matters becomes a numbered change. Set its `principles` to the matching numbers, or leave them empty if it is your own suggestion. For contrast, say in the text that the limit is WCAG AA.
 
 **Check your own mockups too.** Run the same checks on every After screen before showing it, and fix what fails. If your tool can open the HTML in a browser, also confirm nothing overflows, the page does not scroll sideways at 390px wide, no card sits inside another card, and the page makes no network requests. If it cannot, say these were not run. These results describe your mockup, not the builder's app.
 
 ## Keep Home up to date
 
-`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. After you write or update your page, update Home before you send your message.
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. Update Home before you send your message, every time you write your page, save the builder's choices or get an answer to an open question.
 - If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
 - Replace only the JSON in its `data` block. Keep the other tiles as they are.
-- For your skill set `page` to the file you wrote, and `status` to `done`, or `confirm` if anything under `## To confirm` is still open for it.
-- Move `recommended` to the next skill that is not done, if there is one.
-- Copy the open questions from `## To confirm` into `confirm`.
+- For your skill set `page` to the file you wrote, and set `status` to the first that fits:
+  - `confirm`: any line under `## To confirm` starts with your skill's name.
+  - `done`: neither of the above.
+- Only one tile may be `recommended`. If no tile is `open`, give it to the next `new` tile. Otherwise give it to none.
+- Copy the lines under `## To confirm` into `confirm`.
 
 ## Sources, and what you may and may not claim
 
-Every finding and every recommendation must end with a source. Use exactly one of these labels:
+Every finding and every recommendation has a source. In the page, `principles` and `guide` carry it. In the chat, name it at the end of the line. Use one of these:
 
-- **Guide (off-white link pill in the visual):** a Bitcoin Design Guide page, with its link and, where the reference file gives one, the image link. Only cite a page that appears in a reference file in this skill. Never invent a Guide page, quote or image.
-- **Wallet:** a named wallet, only if the builder or a reference file gives you specifics. Do not describe how another wallet works from memory.
+- **Guide:** a Bitcoin Design Guide page and its link. Only cite a page that appears in a reference section of this skill. Never invent a Guide page, quote or image.
+- **Wallet:** a named wallet, only if the builder or a reference section gives you specifics. Do not describe how another wallet works from memory.
 - **Framework:** one of the 10 principles above, with no outside source. Say "Framework finding, no Guide source."
 - **AI suggestion:** your own idea with no source. Say so plainly.
 
@@ -131,38 +133,18 @@ Do not repeat the same point in two places. Do not add a separate principles lis
 
 ## Visual output
 
-Always include a visual of your suggestions in the HTML file: before and after mockups of each reviewed screen, with short numbered notes. The numbers match across the notes, the phones and the changes.
+The template draws the phones, the numbered outlines, the notes and the two reviews. You only fill in its data. Do not add your own frames, tags, legends or styles, and do not change the template.
 
-Every numbered change must carry a source tag, so the builder can see where each suggestion comes from:
-
-- **Off-white pill with an arrow, "Guide":** a Bitcoin Design Guide page. Make it a clickable link to that page. Use only pages that appear in a reference section of this file.
-- **Dark grey pill, "P" plus the number:** the Twibbit 10 principle behind the change, for example "P4 Jargon".
-- **Dashed outline pill, "AI":** your own suggestion with no outside source.
-
-The tags are neutral on purpose. The builder's screenshots bring their own colours, so the page adds none of its own beyond the one accent.
-
-Layout rules for every design you suggest, in the changes and in the mockups. Bad alignment makes a good idea look careless, so check these before you show anything:
-- Pick one alignment for each block and keep it. Either everything is left aligned to the same edge, or everything is centred. Never mix the two inside one card.
-- Put a QR code on its own line, centred, at the top of its card or at the very bottom. Never put it beside a block of text. Under it, centre the address on one line, then a row of evenly spaced actions (View, Copy, Share) below that.
-- Give text the full width of its card. Do not squeeze text into a narrow column next to another element.
-- Keep spacing even. Use one gap size between blocks and one inside them. Do not leave odd gaps or cramped lines.
-- Do not let a small number badge push text out of line. Put badges in their own fixed gutter at the left edge, so the text lines up the same way with or without a badge.
-- Group things that belong together. Instructions first, then the code, then the actions, then the explanation, in the order a person would use them.
-- Look at the finished mockup before you show it. If anything looks skewed, uneven or crowded, fix it first.
-
-Rules for the visual:
-- Draw every screen inside a realistic phone frame, not a plain box: rounded bezel, camera cutout, status bar with the time and battery, and a home indicator bar. Use the builder's real screen colours and copy. Match the frame to the platform the builder named, and keep both phones in a pair the same size.
-- Never show a change without a source tag. A visual with no sources is not finished. Both the Twibbit principle and the Guide (where one exists) must be shown, because the builder expects the review to use both.
-- Every change to what a screen looks like gets a number on the screen, using the same number as in the list of changes. Do not leave any out. Keep the number badges in the notes neutral grey so they do not compete with the source tags.
-- Show the tags next to each note, with the Guide tag as a link. Put the written explanation of the change above its tags.
-- Put a one line legend above it that explains the three tags, using the same pills.
-- Most changes should have a principle tag and, where one exists, a Guide tag. If there is no Guide source, say "Framework finding, no Guide source" next to the principle tag. Never add a Guide tag without a real Guide page behind it.
-- Where the mockup contains a value you do not know, such as a wait time, show a clear placeholder like "[X] minutes" and tell the builder to fill in a real value.
-- Say in one line that the mockups are rough sketches drawn from the screenshots, not final designs.
+- Show today's screen and the fixed screen for each reviewed screen. Use the builder's real colours and exact copy.
+- A screen is built from `field`, `note`, `hint` and `button` blocks only. If something on the real screen does not fit these, such as a QR code or an icon, describe it in a `hint` block and say the mockup leaves out the picture.
+- Give every block an `id`. List in `ids` each block a change touches, so its number shows on the screen. If a change adds something new, add a block for it.
+- Every change has `principles`, and `guide` where a listed Guide page covers the same point. A change with no principle is shown as an AI suggestion.
+- Where you do not know a value, such as a wait time, write a placeholder like "[X] minutes" and put the question in `pending`.
+- Say in `footer` that the mockups are rough sketches drawn from the screenshots, not final designs.
 
 ### Build the page
 
-Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the principle beside the Guide for each change, the Checks table and the Guide screens. The layout rules above apply to what you put in the mockups.
+Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the principle beside the Guide for each change, the Checks table and the Guide screens.
 
 | Field | What to write |
 |---|---|
@@ -311,7 +293,7 @@ Principles most relevant: 4 Jargon, 6 Extreme user range, 7 Visible state.
 
 ## Reference section "Guide screens": images you may embed
 
-Guide version: Bitcoin Design Guide commit `e6d682e` (2026-11-17). Credit: Bitcoin Design Community. Embed an image as described in "Visual style". Images marked "viewed" were opened and checked. For the others, only the Guide's own caption was read, so say less about what they show.
+Guide version: Bitcoin Design Guide commit `e6d682e` (2026-11-17). Credit: Bitcoin Design Community. Add an image only if your tool can download it and turn it into a base64 `data:` URI for the top level `guide` field. If it cannot, leave `guide` empty and give the page link in `guideNote`. Images marked "viewed" were opened and checked. For the others, only the Guide's own caption was read, so say less about what they show.
 
 ### Receive and request flow
 - **Setup fee, receiver with no channel** (viewed). `https://bitcoin.design/assets/images/guide/daily-spending-wallet/requesting/SetupFee@2x.png`. Page: https://bitcoin.design/guide/daily-spending-wallet/requesting/ . Shows an "Add payment details" form: an amount with a sats and fiat switch, a plain sentence about the setup fee, and optional Sender, Your name, Note and Tags fields with grey hints. Best match for a receive screen that mentions opening a channel. Backs findings about fee wording, amount units and the Payer or Message fields.

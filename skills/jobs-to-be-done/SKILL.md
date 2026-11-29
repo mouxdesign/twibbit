@@ -28,7 +28,7 @@ Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
 - Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
 - If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
 - A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
-- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, starting with the skill's name ("UX review:", "Copy:", "Jobs to be done:" or "Branding:"), and mark the related line "(pending)". When the builder answers, update the line and remove the question.
 
 ## Step 1: Collect the interviews
 
@@ -107,12 +107,14 @@ Finish with: "Next: test these jobs with real people, or review a screen against
 
 ## Keep Home up to date
 
-`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. After you write or update your page, update Home before you send your message.
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. Update Home before you send your message, every time you write your page, save the builder's choices or get an answer to an open question.
 - If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
 - Replace only the JSON in its `data` block. Keep the other tiles as they are.
-- For your skill set `page` to the file you wrote, and `status` to `done`, or `confirm` if anything under `## To confirm` is still open for it.
-- Move `recommended` to the next skill that is not done, if there is one.
-- Copy the open questions from `## To confirm` into `confirm`.
+- For your skill set `page` to the file you wrote, and set `status` to the first that fits:
+  - `confirm`: any line under `## To confirm` starts with your skill's name.
+  - `done`: neither of the above.
+- Only one tile may be `recommended`. If no tile is `open`, give it to the next `new` tile. Otherwise give it to none.
+- Copy the lines under `## To confirm` into `confirm`.
 
 ## Sources
 
