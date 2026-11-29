@@ -22,16 +22,25 @@ Short and direct. Plain words. No filler, no jokes, no emoji. Define a term the 
 
 If the builder has no script, draft a short one from question 4. Ask about the last real time the person tried to do the task, what pushed them, what attracted them, what they do today, and what worried them. Show it and wait for a yes.
 
+## Carry decisions forward
+
+Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
+- Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
+- If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
+- A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+
 ## Step 1: Collect the interviews
 
 **Real transcripts.** Use them. Do not add simulated ones to them.
 
-**No real transcripts.** Say this first: "These interviews are simulated. They give you a hypothesis, not evidence. Test it with real people." Then write 5 interviews from the script and the participant description.
-- Make the five people very different in gender, age, work, attitude and history with the product. Include willing, reluctant, lapsed and keen people.
-- Ground each person in the city and culture the builder described. Avoid stereotypes.
-- Follow the script section by section. Format as `R:` for the question and `P:` for the answer.
-- Give each interview 600 to 900 words of participant answers.
-- End with a table: Name, Age, Occupation, Neighbourhood, Product history, Attitude.
+**No real transcripts.** Say this first: "These interviews are simulated. They give you a hypothesis, not evidence. Test it with real people." Then write 3 short interviews from the script and the participant description.
+- Stay inside the description the builder gave. Make the three people differ only in ways it allows, such as attitude, habits, work and history with the wallet. Include one who is doubtful. Do not widen the group to add variety.
+- Use only the place the builder gave. Do not invent detail about culture. Avoid stereotypes.
+- Follow the script. Format as `R:` for the question and `P:` for the answer.
+- Give each interview 250 to 400 words of participant answers.
+- Save them to `jobs-interviews-[app-name].md`, starting with the warning.
+- In the chat, show only a table: Name, Age, Work, Where, History with the wallet, Stance.
 
 In both cases, tag each answer with the forces that apply:
 
@@ -46,14 +55,14 @@ Pause. Ask the builder whether the people sound right before you continue.
 
 ## Step 2: Extract the jobs
 
-Read across all the interviews and find the distinct jobs. Write each in the user's voice: "Help me [do something] so that [outcome]."
+Read across all the interviews and find the distinct jobs, five at most. Merge jobs that overlap. Write each in the user's voice: "Help me [do something] so that [outcome]."
 
 For each job give:
 1. The job statement
 2. Two or three sentences on what drives it
 3. Which participants gave evidence
 4. Which forces shaped it
-5. Priority: Critical, High or Medium
+5. Priority: Critical (most people raised it and it blocks the task or risks money or privacy), High (most people raised it, or it risks money or privacy), or Medium (everything else)
 
 Then write one paragraph, the core finding: the most important insight across all the interviews.
 
@@ -70,24 +79,27 @@ End with a table: Job number, Job statement (short), Evidence from, Priority.
 
 ## Honesty rules
 
-- If the interviews are simulated, label every page, job and requirement "Hypothesis, not tested".
+- If the interviews are simulated, say "Hypothesis, not tested" once on every screen of the page, at the top of the interview file and in `TWIBBIT.md`. The template does this when `hypothesis` is true.
 - Never invent a quote and present it as real.
 - With real interviews, quote them exactly. Remove names and anything that identifies a person.
 - Never claim an app is safe or trustworthy.
 
 ## Output
 
-Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of the Twibbit brief, whose template is [`../interview/brief-template.html`](../interview/brief-template.html), also when no `twibbit-brief.html` exists yet: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
+Copy [`jobs-template.html`](jobs-template.html) to `jobs-to-be-done-[app-name].html` in the project root and replace only the JSON in its `data` block. The template already gives the core finding, the jobs on wallet screens, the requirements with priorities, and the interviews.
 
-Screens, in order:
-1. **Core finding.**
-2. **The jobs on the wallet.** This is the main part. Show the requirements as mocked up wallet screens, not as a list. One screen at a time, Critical jobs first. Each has a phone mockup in the builder's colours, a numbered white outline on what each job changes, and a card for each job with its number, priority and one line. Tapping a card outlines that spot. Where the builder shared a screenshot of that screen, add a Today switch.
-3. **Jobs and requirements**, with the priority table.
-4. **Interviews**, readable in full.
+| Field | What to write |
+|---|---|
+| `hypothesis` | `true` if the interviews are simulated |
+| `core` | `headline` and `sub` |
+| `screens` | Only screens the builder has shown, plus at most one new screen for a Critical job that has no place on them. Each has `name`, `headline`, `isNew`, `today` (only if shown), `proposed` and `jobs` (`n`, `priority`, `title`, `text`, `ids` of the blocks it changes) |
+| `today`, `proposed` | `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`) and `blocks`, each with `id`, `type` (`field` with `label` and `value`, `note` or `hint` with `text`, `button` with `text`) |
+| `jobs` | `n`, `short`, `statement`, `priority`, `evidence`, `insight`, `forces`, `requirements` (each finishes the sentence "The application must") |
+| `interviews` | `name`, `who`, `lines` |
 
-Mockups are proposals. Put every fact you do not know in [brackets] for the builder to confirm, and say which screens are new because you have not seen them. Never invent how the wallet works.
+Mockups are proposals. Put every fact you do not know in [brackets]. A job with no screen stays in the requirements list. Never invent how the wallet works.
 
-Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
 Then add to `TWIBBIT.md`, under a `## Jobs to be done` heading: whether the interviews were real or simulated, the core finding, and the Critical jobs. Do not overwrite other answers. If the builder's answers change who the audience is, ask before updating `Audience`.
 

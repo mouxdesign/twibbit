@@ -72,6 +72,9 @@ Project brief created by the Twibbit interview skill. Other Twibbit skills read 
 ## Routing
 - Recommended skills: (all four in order, see "Route the builder", each with a short reason. Fill this in when you first save, and update it if corrections change the order.)
 
+## To confirm
+- Open questions about the wallet that nobody has answered yet. Leave empty at first.
+
 ## Notes
 - Anything else the builder said that later skills should know.
 ```

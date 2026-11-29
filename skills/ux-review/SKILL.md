@@ -36,6 +36,14 @@ Write short and direct. Plain words. No softening, no filler, no jokes, no emoji
    - Any screen showing amounts, balances or fees: the reference section "amounts-and-units" at the end of this file
    - If no reference section fits the screen, say so. Review the screen against the 10 principles only and label the findings "no Guide source".
 
+## Carry decisions forward
+
+Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
+- Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
+- If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
+- A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+
 ## The 10 principles
 
 Always review against all 10. Each one has a one line explanation that must appear whenever you list them. Skip a principle in the findings only if it does not apply to the screen, and say that it was skipped.
@@ -101,7 +109,7 @@ Do not say a wallet is safe, secure or trustworthy. You can only say what a scre
 
 ## Output
 
-Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other files, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
+Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other output pages, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
 
 The file has these parts, in one page, in this order. Use plain words, short sentences and no dashes in prose.
 
@@ -146,23 +154,20 @@ Rules for the visual:
 - Where the mockup contains a value you do not know, such as a wait time, show a clear placeholder like "[X] minutes" and tell the builder to fill in a real value.
 - Say in one line that the mockups are rough sketches drawn from the screenshots, not final designs.
 
-### Visual style
+### Build the page
 
-The review uses the same design as the Twibbit brief (template: [`../interview/brief-template.html`](../interview/brief-template.html)): one thing per screen, calm and neutral.
-- **Neutral page.** Near black (`#0a0a0a`), white and greys. The only colour is inside the phone mockups, which use the builder's real colours.
-- **Progress.** Short bars at the top centre, with a small label such as "Receive · 1 of 2".
-- **One headline.** A large serif headline, centred, with one grey line under it.
-- **One focus.** A phone, a short list or one card. Plenty of space.
-- **One next button.** A single off-white pill under the focus, in the same place on every screen. A quiet Back button at the top left.
-- **Current screen.** The phone with up to three notes beside it, arriving one by one. Tapping a note outlines that spot on the phone with a matching number. If there are more changes, group them or add a screen.
-- **The fix.** The same phone with a Today and Fixed switch. Under it, the numbered changes with the suggested words and source pills, then the Checks table.
-- **Cards and pills.** Cards are `#161618` with about 18px rounded corners. A selected one has a white outline. Source pills stay neutral, as above.
-- **Guide screens.** After the fix, a screen headed "The closest screens in the Bitcoin Design Guide" with up to two cards: the image in a phone frame, one line on why it fits, up to three short takeaways, a Guide link pill and the credit line "Image: Bitcoin Design Guide, Bitcoin Design Community, bitcoin.design/guide." Use only images listed in the "Guide screens" reference section. Download each once and embed it as a base64 `data:` image. Say plainly when it is not an exact match. If none fits, skip the screen and say so in one line.
-- **Full review** comes last, on its own screen, so it does not crowd the fix.
-- **Script.** A small inline script may move between screens. No external requests. Write the page so every screen is reachable by keyboard.
-- **Motion.** A short rise when a screen appears, switched off for people who prefer reduced motion.
-- **Works on a phone.** Everything stacks to one column and the page never scrolls sideways.
+Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the Checks table, the Guide screens and the Full review. The layout rules above apply to what you put in the mockups.
 
+| Field | What to write |
+|---|---|
+| `opening` | `headline` (the most important thing) and `sub` |
+| `summary` | `top` (up to three fixes) and `good` |
+| `screens` | `name`, `today`, `fixed`, `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `sources`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
+| `today`, `fixed` | `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`) and `blocks`, each with `id`, `type` (`field` with `label` and `value`, `note` or `hint` with `text`, `button` with `text`). Use the builder's real colours, or the chosen brand in `DESIGN.md` for `fixed` |
+| `sources` | `label`, and `url` only for a Bitcoin Design Guide page listed in this skill |
+| `guide`, `guideNote` | Up to two Guide images as base64 `data:` URIs with `alt`, `why`, `points` and `link`. If none fits, leave `guide` empty and say so in `guideNote` |
+| `principles` | All ten as [name, explanation, how it applied] |
+| `impressions`, `comparison`, `footer` | First impressions; Guide comparison as `title`, `text`, `link`; the sketch line, Guide credit and Guide version |
 
 ## Viewing the review
 
