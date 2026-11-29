@@ -7,7 +7,7 @@ description: Start here. Use whenever a builder asks for help with the UX, desig
 
 This is the first Twibbit skill. It listens for what the project is, who the audience is and what already exists, and then sends the builder to one or two skill files that matter most.
 
-Twibbit is for bitcoin builders who are primarily building Lightning or bitcoin wallets with an AI-powered workflow. Keep the interview short, warm and specific. The builder should feel they are being streamlined in a specific direction, not filling in a form.
+Twibbit is for bitcoin builders who are primarily building Lightning or bitcoin wallets with an AI-powered workflow. Keep the interview short, direct and specific. The builder should feel they are being streamlined in a specific direction, not filling in a form.
 
 ## What it checks
 
@@ -34,7 +34,7 @@ The interview collects the answers below. Ask them in two short rounds, not one 
 
 ## How to judge it
 
-After round 2, confirm what you heard in 2 to 3 plain sentences. If an answer is missing or unclear, ask one follow up. Do not guess an answer.
+After round 2, check the answers. If one is missing or unclear, ask one follow up. Do not repeat the answers back in the chat. The brief is where the builder confirms them. Do not guess an answer.
 
 ### Save the answers
 
