@@ -88,5 +88,5 @@ Finish with: "Next: test these jobs with real people, or review a screen against
 ## Sources
 
 - The forces, job statement format, extraction steps and requirements come from the Vibe Design skill's jobs to be done stages.
-- Twibbit's research: [report chapter 9](../../report/09-jobs-to-be-done-tiers-1-to-3.md).
-- Product vision: [PRODUCT_VISION.md](../../PRODUCT_VISION.md).
+- Twibbit's research: [report chapter 9](https://github.com/mouxdesign/twibbit/blob/main/report/09-jobs-to-be-done-tiers-1-to-3.md).
+- Product vision: [PRODUCT_VISION.md](https://github.com/mouxdesign/twibbit/blob/main/PRODUCT_VISION.md).
