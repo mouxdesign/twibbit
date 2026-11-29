@@ -111,12 +111,12 @@ Do not try to install a plugin for them. Do not start the live preview server no
 
 Do this only after the builder has said the brief is right. Choose one priority skill and rank the others from this table.
 
-| What the answers show | Skill | Card text | Button |
+| What the answers show | Skill | Card text | What to type |
 |---|---|---|---|
-| Audience is "not yet" or only somewhat clear | `jobs-to-be-done` | Find out who your audience is and what they use {name} for. | Start the interview |
-| No branding, no design system, or the builder is unsure how the product should look or feel | `branding` | Shape how {name} looks and feels. | Start branding |
-| The builder wants their words checked or written, or copy is unclear | `copy` | Check and write the words in your wallet. | Share your text |
-| The builder has screens and wants feedback, or wants a UX review only | `ux-review` | Share a few screens. Get a review against the Twibbit 10 principles and the Bitcoin Design Guide. | Share your screens |
+| Audience is "not yet" or only somewhat clear | `jobs-to-be-done` | Find out who your audience is and what they use {name} for. | Use the jobs to be done skill |
+| No branding, no design system, or the builder is unsure how the product should look or feel | `branding` | Shape how {name} looks and feels. | Use the branding skill |
+| The builder wants their words checked or written, or copy is unclear | `copy` | Check and write the words in your wallet. | Use the copy skill |
+| The builder has screens and wants feedback, or wants a UX review only | `ux-review` | Share a few screens. Get a review against the Twibbit 10 principles and the Bitcoin Design Guide. | Begin UX review |
 
 Order:
 1. The skill the builder named in question 11 goes first.
