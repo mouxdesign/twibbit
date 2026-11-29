@@ -1,13 +1,13 @@
 ---
 name: interview
-description: Start here. Use whenever a builder asks for help with the UX, design, branding, copy or review of a bitcoin or Lightning wallet, or mentions Twibbit, and has not yet been interviewed. Interviews the builder, saves their answers to TWIBBIT.md, shows them a visual summary, and routes them to the skill files that matter most.
+description: Start here. Use when a builder says "Start Twibbit", or whenever a builder asks for help with the UX, design, branding, copy or review of a bitcoin or Lightning wallet, or mentions Twibbit, and has not yet been interviewed. Interviews the builder, saves their answers to TWIBBIT.md, shows them a visual summary, and routes them to the skill files that matter most.
 ---
 
 # Interview
 
 This is the first Twibbit skill. It listens for what the project is, who the audience is and what already exists, and then sends the builder to one or two skill files that matter most.
 
-Twibbit is for bitcoin builders who are primarily building Lightning or bitcoin wallets with an AI-powered workflow. Keep the interview short, warm and specific. The builder should feel they are being streamlined in a specific direction, not filling in a form.
+Twibbit is for bitcoin builders who are primarily building Lightning or bitcoin wallets with an AI-powered workflow. Keep the interview short, direct and specific. The builder should feel they are being streamlined in a specific direction, not filling in a form.
 
 ## What it checks
 
@@ -34,7 +34,7 @@ The interview collects the answers below. Ask them in two short rounds, not one 
 
 ## How to judge it
 
-After round 2, confirm what you heard in 2 to 3 plain sentences. If an answer is missing or unclear, ask one follow up. Do not guess an answer.
+After round 2, check the answers. If one is missing or unclear, ask one follow up. Do not repeat the answers back in the chat. The brief is where the builder confirms them. Do not guess an answer.
 
 ### Save the answers
 
@@ -111,12 +111,12 @@ Do not try to install a plugin for them. Do not start the live preview server no
 
 Do this only after the builder has said the brief is right. Choose one priority skill and rank the others from this table.
 
-| What the answers show | Skill | Card text | Button |
+| What the answers show | Skill | Card text | What to type |
 |---|---|---|---|
-| Audience is "not yet" or only somewhat clear | `jobs-to-be-done` | Find out who your audience is and what they use {name} for. | Start the interview |
-| No branding, no design system, or the builder is unsure how the product should look or feel | `branding` | Shape how {name} looks and feels. | Start branding |
-| The builder wants their words checked or written, or copy is unclear | `copy` | Check and write the words in your wallet. | Share your text |
-| The builder has screens and wants feedback, or wants a UX review only | `ux-review` | Share a few screens. Get a review against the Twibbit 10 principles and the Bitcoin Design Guide. | Share your screens |
+| Audience is "not yet" or only somewhat clear | `jobs-to-be-done` | Find out who your audience is and what they use {name} for. | Use the jobs to be done skill |
+| No branding, no design system, or the builder is unsure how the product should look or feel | `branding` | Shape how {name} looks and feels. | Use the branding skill |
+| The builder wants their words checked or written, or copy is unclear | `copy` | Check and write the words in your wallet. | Use the copy skill |
+| The builder has screens and wants feedback, or wants a UX review only | `ux-review` | Share a few screens. Get a review against the Twibbit 10 principles and the Bitcoin Design Guide. | Begin UX review |
 
 Order:
 1. The skill the builder named in question 11 goes first.

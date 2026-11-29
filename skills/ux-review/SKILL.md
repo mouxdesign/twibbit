@@ -31,6 +31,8 @@ Write short and direct. Plain words. No softening, no filler, no jokes, no emoji
 3. Decide which flow each screen belongs to, then use only the matching reference section at the end of this file:
    - Welcome, create wallet, restore wallet, first launch: the reference section "onboarding" at the end of this file
    - Receive, request, show an address or invoice: the reference section "receiving" at the end of this file
+   - Send, scan, enter a recipient, choose a fee, confirm, sending, sent or failed: the reference sections "sending" and, for any fee, "send-fees"
+   - Back up, show or confirm a recovery phrase, restore or recover: the reference section "backup-and-recovery"
    - Any screen showing amounts, balances or fees: the reference section "amounts-and-units" at the end of this file
    - If no reference section fits the screen, say so. Review the screen against the 10 principles only and label the findings "no Guide source".
 
@@ -88,7 +90,7 @@ The file has these parts, in one page, in this order. Use plain words, short sen
 2. **Summary tab.** The single most important thing the builder should know, then the top three fixes, then what is working well.
 3. **One tab per reviewed screen**, in the order a user meets them. Each tab has the before and after phones and the numbered changes with their source tags (see Visual output).
 4. **Full review tab**, last:
-   - **Part 1: Framework review (Twibbit 10 principles).** List all 10 principles with their one line explanations, then first impressions (copy quality and consistency), then findings by screen. Each finding has the same number as in the visual, a short plain title, the principle number, and a short natural paragraph covering what you noticed, why it matters and what to try, ending with its Source. Write it as talk, not as a form.
+   - **Part 1: Framework review (Twibbit 10 principles).** List all 10 principles with their one line explanations, then first impressions (copy quality and consistency), then findings by screen. Each finding has the same number as in the visual, a short plain title, the principle number, and two or three short sentences covering what you noticed, why it matters and what to do, ending with its Source. Follow "How you communicate".
    - **Part 2: Bitcoin Design Guide comparison.** For each screen with a matching reference section: what the Guide recommends, with link, then what the screen does, then a suggested change. If a Part 1 finding is backed by the Guide, write "See finding N" and do not repeat it.
 5. **Footer.** The line that the mockups are rough sketches, the Guide credit and the Guide version used.
 
@@ -156,7 +158,20 @@ After you write or update `ux-review-[app-name].html`, open it beside the conver
 - **A live preview that refreshes as the file changes (Claude Code or any other tool).** This skill folder includes `live-preview/serve-live.py`. **Ask the builder first.** Only if they say yes, run it from the skill folder, for example `python3 .claude/skills/ux-review/live-preview/serve-live.py <folder holding the review> 8080`, give them the link `http://localhost:8080/ux-review-[app-name].html`, and tell them how to stop it (Ctrl+C, or end the process). It listens on this computer only and serves only that folder. Never start it without asking.
 - **In Buzz.** Buzz users can add two optional plugins from the Twibbit repo, in `buzz/plugins/`. `twibbit.html-preview` opens a shared HTML file in a side panel beside the conversation. `twibbit.live-preview` opens a `localhost` link in a side panel and works with the live preview above (macOS desktop). The builder installs them in Buzz under Settings, Plugins, Manage plugins. Do not try to install a plugin for them. Say that these plugins are early and optional.
 
-Keep this short in the chat: one or two lines on where the review is or how to open it, then stop.
+Keep this short in the chat: one or two lines on where the review is or how to open it, then do the next step below.
+
+## After the review
+
+1. Add this to `TWIBBIT.md` under a `## UX review` heading. Create the file if it does not exist. Do not overwrite other answers. If the heading exists, add the new review above the older ones.
+   - Date
+   - Review file name
+   - Screens reviewed
+   - Top three fixes
+2. Suggest one next step. Use the first line that fits and whose skill exists in the builder's Twibbit folder:
+   - Audience clarity is "not yet" or "somewhat clear": "Next: find out who your wallet is for. Type: Use the jobs to be done skill."
+   - Several fixes are about words: "Next: check the rest of your words. Type: Use the copy skill."
+   - Otherwise: "Next: share another screen, for example the next one in the same flow."
+3. Say they can also share more screens at any time. Then stop and wait.
 
 ---
 
@@ -211,6 +226,42 @@ Principles most relevant: 7 Visible state, 4 Jargon, 9 Education, 1 Mistakes are
 - Page: https://bitcoin.design/guide/case-studies/blixt-wallet/
 - See the "onboarding" reference section. A screen that says a channel must be opened before the user can receive should explain why and how long it takes.
 
+
+## Reference section "sending": sending a payment
+
+Pages read 2026-11-29. Paraphrased, so do not quote. Credit: Bitcoin Design Community.
+Principles most relevant: 1 Mistakes are permanent, 2 Trust, 7 Visible state, 8 Security vs usability.
+Page: https://bitcoin.design/guide/daily-spending-wallet/sending/
+
+- Entry: support several ways in, such as typing, contacts, paste, payment links and QR scanning. Show a human readable error for an unsupported request.
+- Details: make amount and recipient easy to enter. Show bitcoin or sats and local currency, with a quick switch. Let people add a description or tags.
+- Invoices expire. Tell the person when one has.
+- Review: always let the person review and confirm before sending. A security step such as a PIN can come last. Highlight notable things, such as a high fee.
+- Processing: Lightning should be quick. Say so if it takes unusually long. Give more status detail for on-chain payments and do not block the person.
+- Success: show clearly that it is done, with a short summary, and make proof easy to share.
+- Errors: say what went wrong, what happened to the money, how to fix it and what to do next.
+- If an on-chain address is given and Lightning would be better for the person, tell them and help them choose.
+
+## Reference section "send-fees": fees when sending
+
+Pages read 2026-11-29. Paraphrased, so do not quote.
+Page: https://bitcoin.design/guide/daily-spending-wallet/sending/send-fees/
+
+- Show a clear breakdown of expected fees, with explanations one tap away. Show service fees, such as those from a Lightning service provider, separately.
+- On-chain: offer a few simple options by urgency, and show total cost and confirmation time.
+- Warn when the fee is high compared with the amount. The Guide suggests 50 percent or more as a starting point, not a standard.
+- Offer a custom fee in a secondary place, and an option for the receiver to pay the fee.
+- When the balance is low, show which fee options are limited.
+
+## Reference section "backup-and-recovery": backup and recovery
+
+Pages read 2026-11-29. Paraphrased, so do not quote. Written for the Guide's daily spending wallet. Check the wallet works the same way before applying channel backup advice.
+Principles most relevant: 10 Password protection, 9 Education, 2 Trust.
+
+- Overview: https://bitcoin.design/guide/daily-spending-wallet/backup-and-recovery/landing-page/ . Offer backup at first use with a way to skip, and remind people once they have funds. Cloud backup comes first, with manual backup as another choice.
+- Cloud backup: https://bitcoin.design/guide/daily-spending-wallet/backup-and-recovery/cloud-backup/ . Say what will happen, then where the backup is. Tell people when a backup fails and how to fix it. Not recommended on its own for high value amounts.
+- Manual backup: https://bitcoin.design/guide/daily-spending-wallet/backup-and-recovery/manual-backup/ . Explain what the recovery phrase is and what happens if it is lost or shared. Number the words, warn against screenshots, and confirm by asking for the words in order. Channel state still needs automatic backup.
+- Recovery: https://bitcoin.design/guide/daily-spending-wallet/backup-and-recovery/recovery/ . Make cloud restore simple. For manual restore, flag wrong words and autocomplete. Handle a missing channel backup and say there will be a delay.
 
 ## Reference section "amounts-and-units": amounts, units and symbols
 
