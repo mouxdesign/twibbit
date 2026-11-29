@@ -148,7 +148,7 @@ Rules for the visual:
 
 ### Visual style
 
-The review uses the same design as the Twibbit brief (`twibbit-brief.html`): one thing per screen, calm and neutral.
+The review uses the same design as the Twibbit brief (template: [`../interview/brief-template.html`](../interview/brief-template.html)): one thing per screen, calm and neutral.
 - **Neutral page.** Near black (`#0a0a0a`), white and greys. The only colour is inside the phone mockups, which use the builder's real colours.
 - **Progress.** Short bars at the top centre, with a small label such as "Receive · 1 of 2".
 - **One headline.** A large serif headline, centred, with one grey line under it.
@@ -169,6 +169,7 @@ The review uses the same design as the Twibbit brief (`twibbit-brief.html`): one
 After you write or update `ux-review-[app-name].html`, open it beside the conversation.
 - If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything. Opening the file needs no server.
 - Always give the clickable file link too.
+- Some previews show a still page that does not run scripts. Write a plain message inside the page that shows in that case, "If the buttons do not appear, open this file in your browser.", and say the same in the chat.
 - If your tool cannot show it, or you are not sure it worked, do not say it is open. Suggest the option that fits where they work.
 
 - **Any tool, no setup.** Double click the file to open it in a browser.

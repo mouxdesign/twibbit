@@ -77,9 +77,17 @@ End with a table: Job number, Job statement (short), Evidence from, Priority.
 
 ## Output
 
-Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
+Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of the Twibbit brief, whose template is [`../interview/brief-template.html`](../interview/brief-template.html), also when no `twibbit-brief.html` exists yet: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
-Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Screens, in order:
+1. **Core finding.**
+2. **The jobs on the wallet.** This is the main part. Show the requirements as mocked up wallet screens, not as a list. One screen at a time, Critical jobs first. Each has a phone mockup in the builder's colours, a numbered white outline on what each job changes, and a card for each job with its number, priority and one line. Tapping a card outlines that spot. Where the builder shared a screenshot of that screen, add a Today switch.
+3. **Jobs and requirements**, with the priority table.
+4. **Interviews**, readable in full.
+
+Mockups are proposals. Put every fact you do not know in [brackets] for the builder to confirm, and say which screens are new because you have not seen them. Never invent how the wallet works.
+
+Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
 Then add to `TWIBBIT.md`, under a `## Jobs to be done` heading: whether the interviews were real or simulated, the core finding, and the Critical jobs. Do not overwrite other answers. If the builder's answers change who the audience is, ask before updating `Audience`.
 

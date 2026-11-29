@@ -58,18 +58,24 @@ Read as someone who learned English as a second language.
 
 ## Output
 
-Write `copy-review-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
+Write `copy-review-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of the Twibbit brief, whose template is [`../interview/brief-template.html`](../interview/brief-template.html), also when no `twibbit-brief.html` exists yet: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
 Screens, in order:
 1. **Summary.** The most important fix, the top three, and what is working well.
-2. **One screen per wallet screen.** For each finding: the exact current words, the suggested words, one or two sentences why, and the source.
-3. **All changes.** A table: Screen, Now, Suggested, Source.
+2. **One screen per finding**, headed with the thing being changed, for example "The channel notice". It shows:
+   - two cards side by side, **Now** with the exact current words and **Suggested** with the new words
+   - under each card, a phone mockup of the wallet screen in the builder's real colours and layout. The Suggested phone changes only this one item
+   - on both phones, a white numbered outline around the words that change, with a short pulse that is switched off for people who prefer reduced motion
+   - one or two sentences why, and the source
 
-Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+   The builder taps the words or the phone they want. The pick gets a white outline and glow on both. Draw the mockups from the screenshot. If you only have text and no screenshot, show the cards without phones and say why.
+3. **All changes.** A table: Screen, Now, Suggested, Source, Your choice. Under it, one line to paste into the chat that names the changes the builder chose, with a copy button.
 
-Then add the agreed wording choices to `TWIBBIT.md` under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
+Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
-Finish with: "Want me to review the whole screen next, or check more copy?"
+Then stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add only the agreed wording to `TWIBBIT.md` under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
+
+When you share the page, finish with: "Pick the words you want, then paste the line into the chat." After you save their choices, ask: "Want me to review the whole screen next, or check more copy?"
 
 ## Sources
 

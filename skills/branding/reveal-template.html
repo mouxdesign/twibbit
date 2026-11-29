@@ -3,7 +3,7 @@
 Twibbit brand reveal. The branding skill replaces the sample JSON in the
 <script id="data"> block and saves the page as brand-reveal-[app-name].html.
 Change nothing else. One file, no external requests. Inside the JSON write
-every "<" as <. The fields are explained in SKILL.md.
+every "<" as the six characters \u003c. The fields are explained in SKILL.md.
 -->
 <html lang="en">
 <head>
@@ -21,6 +21,13 @@ h1{font:400 clamp(32px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georg
 .phone{width:300px;min-height:640px;border:8px solid #29292d;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .hero{position:relative;min-height:200px;padding:44px 20px 14px}.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero h2,.hero p{position:relative;margin:0;max-width:78%}.hero h2{font-size:40px;line-height:1;margin-bottom:8px}
 .body{padding:0 18px;flex:1}.note{padding:12px;margin:8px 0;font-size:13.5px;border:1.5px solid;border-radius:10px}.field{display:grid;grid-template-columns:104px 1fr;gap:6px;padding:15px 0;border-bottom:1px solid}.act{margin:14px 18px 22px;padding:15px;text-align:center;font-weight:700;border-radius:26px;min-height:52px}
+.logo{position:relative;display:block;width:44px;height:44px;margin-bottom:14px}.logo svg{position:static;width:100%;height:100%}
+.l-current .hero{min-height:0!important;padding:52px 18px 16px}.l-current .hero h2{font-size:20px;max-width:100%}.l-current .body{display:flex;flex-direction:column}.l-current .note{order:9;border:0!important;margin-top:12px;opacity:.7}.l-current .act{border-radius:0}
+.l-cards .hero,.l-glass .hero{background:transparent!important;color:inherit!important;min-height:0!important;padding:44px 20px 10px}.l-cards .hero h2,.l-glass .hero h2{font-size:38px;font-weight:800;letter-spacing:-.02em;max-width:100%}
+.l-cards .note,.l-cards .field{background:rgba(127,127,135,.2);border:0!important;border-radius:18px}.l-cards .field{padding:13px 14px;margin-bottom:7px}.l-cards .note{padding:16px}
+.l-glass .note,.l-glass .field{background:rgba(255,255,255,.72);border:1px solid #fff!important;border-radius:20px;box-shadow:0 8px 22px rgba(40,30,70,.1)}.l-glass .field{padding:13px 14px;margin-bottom:7px}
+.l-bold .hero{border-radius:0 0 34px 34px;min-height:0!important;padding:44px 20px 22px}.l-bold .hero h2{font-size:50px;font-weight:900;letter-spacing:-.03em;line-height:.95;max-width:100%}.l-bold .note{border-width:2px!important;margin-top:14px}.l-bold .act{border-radius:16px;font-size:17px}
+.light{color:#141418}.light .sub{color:#3f3f47!important}.light .back{color:#26262c}.light .dots i{background:rgba(0,0,0,.18)}.light .dots i.on{background:#141418}.light main>.acts button,.light .acts button{background:#141418;color:#fff}.light .choose{color:#141418}
 .chips{max-width:280px;text-align:left}.chips p{background:#161618;border-radius:16px;padding:14px 16px;margin:0 0 10px;animation:rise .6s both}.chips p:nth-child(2){animation-delay:.5s}.chips p:nth-child(3){animation-delay:1s}
 .tile{width:230px;height:230px;border-radius:28px;font-size:30px;padding:18px;border:1px solid rgba(255,255,255,.25)}
 .choose{background:none;color:#fff;border-radius:30px;padding:8px}.choose:hover{background:rgba(255,255,255,.08)}.choose .phone{zoom:.62}
@@ -30,7 +37,7 @@ h1{font:400 clamp(32px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georg
 </style>
 </head>
 <body>
-<main id="app"><noscript>This page needs scripts.</noscript></main>
+<main id="app"><div id="fallback"><h1>Your brand reveal</h1><p class="sub">If the buttons do not appear, open this file in your browser.</p></div></main>
 <script type="application/json" id="data">
 {"name":"Example wallet",
 "today":{"title":"Receive","sub":"","note":"Sample notice.","fields":[["Amount","0"]],"button":"Continue","notes":["Sample observation."],
@@ -47,7 +54,8 @@ const D=JSON.parse(document.getElementById("data").textContent),app=document.get
 let step=0,picks=[],chosen=null;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const css=v=>String(v).replace(/[;<>{}]/g,"").replace(/"/g,"'");
-function phone(d){const t=d.theme;return `<div class="phone" style="background:${css(t.bg)};color:${css(t.text)};font-family:${css(t.font)}"><div class="hero"${d.art?"":' style="background:'+css(t.accent)+';color:'+css(t.onAccent)+';min-height:110px"'}>${d.art||""}<h2>${esc(d.title)}</h2><p style="color:${d.art?css(t.accent):"inherit"}">${esc(d.sub||"")}</p></div><div class="body"><div class="note" style="border-color:${css(t.accent)}">${esc(d.note)}</div>${d.fields.map(f=>`<div class="field" style="border-color:${css(t.muted)}55"><b style="color:${css(t.accent)}">${esc(f[0])}</b><span style="color:${css(t.muted)}">${esc(f[1])}</span></div>`).join("")}</div><div class="act" style="background:${css(t.accent)};color:${css(t.onAccent)}">${esc(d.button)}</div></div>`}
+const LAYOUTS=["current","cards","glass","bold"];
+function phone(d){const t=d.theme,L=t.label||t.accent,lay=LAYOUTS.includes(d.layout)?d.layout:"";return `<div class="phone ${lay?"l-"+lay:""}" style="background:${css(t.bg)};color:${css(t.text)};font-family:${css(t.font)}"><div class="hero"${d.art?"":' style="background:'+css(t.accent)+';color:'+css(t.onAccent)+';min-height:110px"'}>${d.art||""}${D.logo&&lay&&lay!="current"?`<span class="logo">${D.logo}</span>`:""}<h2>${esc(d.title)}</h2><p style="color:${d.art?css(L):"inherit"}">${esc(d.sub||"")}</p></div><div class="body"><div class="note" style="border-color:${css(t.accent)}">${esc(d.note)}</div>${d.fields.map(f=>`<div class="field" style="border-color:${css(t.muted)}55"><b style="color:${css(L)}">${esc(f[0])}</b><span style="color:${css(t.muted)}">${esc(f[1])}</span></div>`).join("")}</div><div class="act" style="background:${css(t.button||t.accent)};color:${css(t.buttonText||t.onAccent)}">${esc(d.button)}</div></div>`}
 function order(){const n=d=>d.picks.filter(p=>picks.includes(p)).length;return D.directions.map((d,i)=>[d,i]).sort((a,b)=>n(a[0])-n(b[0])||a[1]-b[1]).map(a=>a[0])}
 const btn=(t,a,q)=>`<button data-a="${a}"${q?' class="quiet"':""}>${t}</button>`;
 function render(){let h="",bg="#0a0a0a";const O=order(),q=D.questions.length,first=q+1,compare=first+3,last=compare+1;
@@ -58,7 +66,9 @@ function render(){let h="",bg="#0a0a0a";const O=order(),q=D.questions.length,fir
  else if(step==compare)h=`<h1>Which one is you?</h1><p class="sub">Tap a screen to choose it.</p><div class="row">${O.map((d,i)=>`<button class="choose" data-choose="${i}" aria-label="Choose ${esc(d.name)}">${phone(d)}<b>${esc(d.name)}</b></button>`).join("")}</div><div class="acts">${btn("Keep my brand","keep",1)}</div>`;
  else if(chosen){const d=chosen;h=`<h1>Meet your new ${esc(D.name)}</h1><p class="sub">${esc(d.name)}. Before and after.</p><div class="row">${phone(D.today)}${phone(d)}<div class="info"><h3>${esc(d.name)}</h3><p>${esc(d.idea)}</p><div class="sw">${["accent","bg","text"].map(k=>`<span style="background:${css(d.theme[k])}"></span>`).join("")}</div><p>${esc(d.type)}</p><p><b>${esc(d.voice)}</b></p></div></div><div class="say">I choose ${esc(d.name)}</div><p class="sub">Copy this into the chat to keep it.</p><div class="acts">${btn("See the others","compare",1)}${btn("Start again","restart",1)}</div>`}
  else h=`<h1>Your brand stays</h1><p class="sub">Nothing changes.</p><div class="say">Keep my brand</div><div class="acts">${btn("See the designs again","compare",1)}</div>`;
- document.body.style.background=bg;app.innerHTML=(step?`<button class="back" data-a="back">← Back</button>`:"")+`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dot?"on":""}"></i>`).join("")}</div>`+h;
+ document.body.style.background=bg;
+ const hex=(String(bg).match(/#[0-9a-f]{6}/gi)||[]).pop(),lum=hex?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0):0;
+ document.body.classList.toggle("light",lum>.6);app.innerHTML=(step?`<button class="back" data-a="back">← Back</button>`:"")+`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dot?"on":""}"></i>`).join("")}</div>`+h;
  [...app.children].forEach(c=>{if(!c.classList.contains("back")&&!c.classList.contains("dots"))c.classList.add("rise")});scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,compare=D.questions.length+4;
  if(d.pick!==undefined){picks[step-1]=d.pick;step++}

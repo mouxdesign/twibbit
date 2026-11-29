@@ -3,7 +3,7 @@
 Twibbit brief template. The interview skill replaces the sample JSON in the
 <script id="data"> block with the builder's answers and saves the page as
 twibbit-brief.html. Change nothing else. One file, no external requests.
-Inside the JSON write every "<" as <.
+Inside the JSON write every "<" as the six characters \u003c.
 
 brief:  exactly three screens. Each has "label", "question" and "rows" of
         [name, answer]. Use "Not answered yet" for empty answers.
@@ -34,7 +34,7 @@ h1{font:400 clamp(34px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georg
 </style>
 </head>
 <body>
-<main id="app"><noscript>Open TWIBBIT.md to read your brief. This page needs scripts.</noscript></main>
+<main id="app"><div id="fallback"><h1>Your Twibbit brief</h1><p class="sub">If the buttons do not appear, open this file in your browser. Your answers are also in TWIBBIT.md.</p></div></main>
 <script type="application/json" id="data">
 {"brief":[
  {"label":"Your wallet","question":"Did we get your wallet right?","rows":[["Name","Example wallet"],["What it does","Not answered yet"],["Type","Lightning, mobile"],["Stage","An existing product"]]},

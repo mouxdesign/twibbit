@@ -86,6 +86,7 @@ After saving `TWIBBIT.md`, write `twibbit-brief.html` next to it from [`brief-te
 
 **Open the page beside the conversation.** Do this every time you write or update `twibbit-brief.html`, before you send a message about it.
 - If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything and do not start a server for this.
+- Some previews show a still page that does not run scripts. Add this line after the message below: "If the buttons do not appear, open the file in your browser."
 - If your tool cannot, or you are not sure it worked, do not say the page is open. Give the clickable file link and, after the message below, one line: "Open it in a side panel if your tool has one, or double click it to open it in your browser."
 
 Then send this message, with real links to both files. Keep the wording and the order. Fill in nothing else.

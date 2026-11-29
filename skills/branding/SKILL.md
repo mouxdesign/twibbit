@@ -15,7 +15,8 @@ Short and direct. Plain words. No filler, no jokes, no emoji. Screen copy inside
 
 1. Read `TWIBBIT.md` in the project root if it exists. Do not ask what it already answers.
 2. Ask for one screenshot of the screen to rebrand, if you do not have one.
-3. Ask in one message: what must stay (name, logo, colour), and any brand they admire. Wait.
+3. Ask in one message: what must stay (name, logo, colour), and any brand they admire. Then ask: "Please attach screenshots of the brands you like." Wait. If they have none, continue without them.
+4. Look at the screenshots and say in a few lines which qualities you take from them, such as type size, spacing, card shape, light or dark, and buttons. Borrow qualities only. Never copy another brand's logo, artwork, set of colours, wording or layout.
 
 ## Design three directions
 
@@ -30,7 +31,7 @@ Rules:
 - Avoid the generic look: purple gradients, a default font everywhere, cards inside cards, icon tiles above every heading.
 - Draw imagery as inline SVG. Do not copy another wallet's brand, artwork or wording.
 - Use fonts already on common computers, with a fallback. No external fonts or images.
-- Text must reach 4.5:1 contrast, or 3:1 for large text. Calculate it. Fix what fails.
+- In the three new directions, text must reach 4.5:1 contrast, or 3:1 for large text. Calculate it. Fix what fails. Show `today` as it really is, even where it fails, and name the failure in its notes.
 - Do not invent facts about the wallet. Use "[X]" for unknown times and fees. Never promise safety.
 - A headline must still tell the person which screen they are on.
 
@@ -41,15 +42,17 @@ Copy `reveal-template.html` to `brand-reveal-[app-name].html` in the project roo
 | Field | What to write |
 |---|---|
 | `name` | Wallet name |
+| `logo` | Optional. The builder's own logo as one inline `<svg>`. Use their file if they share it. If you redraw it from a picture, say so |
+| `layout` | On `today` use `current`. On each direction use `cards` (soft cards), `glass` (frosted cards on a light or gradient `bg`) or `bold` (big header block). Make the three differ. Leave it out only when `art` carries the design. The logo shows on the three layouts, not on `current` |
 | `today` | The current screen: `title`, `sub`, `note`, `fields` as [label, value], `button`, `theme`, and `notes`: up to three honest observations you can see in the screenshot |
 | `questions` | Two gut choices, each with two `options` (`label`, `bg`, `color`) |
 | `directions` | Exactly three: `name`, `idea`, `picks` (the option labels that point to it), the screen fields, `type`, `voice`, `theme` and `art` |
-| `theme` | `bg`, `text`, `muted`, `accent`, `onAccent` as hex colours, and `font` |
+| `theme` | `bg`, `text`, `muted`, `accent`, `onAccent` as hex colours (`bg` may be a CSS gradient), `font`, optional `label` for field names when the accent is hard to read as text, and optional `button` and `buttonText` when the button is not in the accent colour, so `today` matches the real screen |
 | `art` | One inline `<svg>` with `viewBox` and `preserveAspectRatio="xMaxYMin slice"`. Keep it to the right so text stays clear. No scripts, links or outside references |
 
-Escape every `<` in the JSON as `<`. If your tool can open the page in a browser, click through it and check that no text overlaps the artwork. If it cannot, say it was not checked.
+Write every `<` in the JSON as the six characters `\u003c`. If your tool can open the page in a browser, click through it and check that no text overlaps the artwork. If it cannot, say it was not checked.
 
-Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
 Then say: "Click through it. When one feels like you, copy the line at the end into the chat. Or keep your brand."
 
