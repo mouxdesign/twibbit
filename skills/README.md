@@ -17,6 +17,6 @@ Coming next: `branding`.
 
 ## Try it in Claude Code
 
-Copy the `skills/` folders into your project's `.claude/skills/` folder, then tell Claude Code: "Use Twibbit. I'm building a Lightning wallet and I want help with the UX." Twibbit is built for Claude Code first.
+Follow [Start in three steps](../README.md#start-in-three-steps), or copy the `skills/` folders into your project's `.claude/skills/` folder. Then tell Claude Code: "Start Twibbit". Twibbit is built for Claude Code first.
 
-To propose a skill, start from [`_template/SKILL.md`](_template/SKILL.md) and see [CONTRIBUTING.md](../CONTRIBUTING.md).
+To propose a skill, start from [`_template/SKILL.template.md`](_template/SKILL.template.md) and see [CONTRIBUTING.md](../CONTRIBUTING.md).

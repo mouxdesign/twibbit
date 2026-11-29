@@ -1,6 +1,6 @@
 ---
 name: interview
-description: Start here. Use whenever a builder asks for help with the UX, design, branding, copy or review of a bitcoin or Lightning wallet, or mentions Twibbit, and has not yet been interviewed. Interviews the builder, saves their answers to TWIBBIT.md, shows them a visual summary, and routes them to the skill files that matter most.
+description: Start here. Use when a builder says "Start Twibbit", or whenever a builder asks for help with the UX, design, branding, copy or review of a bitcoin or Lightning wallet, or mentions Twibbit, and has not yet been interviewed. Interviews the builder, saves their answers to TWIBBIT.md, shows them a visual summary, and routes them to the skill files that matter most.
 ---
 
 # Interview
