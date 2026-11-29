@@ -59,6 +59,25 @@ Apply two lenses throughout:
 - **Non native English speakers.** Read every word as someone who learned English as a second language. Flag words a non native speaker may not know, long or complex sentences, and idioms. Suggest a simpler replacement for each flag.
 - **Privacy.** Does any copy or flow leak information the user may not want to share? Is there a moment where the user might feel tracked? Is the language empowering, or does it make the user feel dependent on the app?
 
+## Fixed checks
+
+Run these on every screen, after reading the words. Each result is Pass, Fail or Cannot tell. Never guess a Pass.
+
+| Check | Fails when | How to check |
+|---|---|---|
+| Text contrast | Below 4.5:1, or below 3:1 for large text (24px, or 18.7px bold). Include grey hint text. | Use colour values from the code. If you only have a screenshot, read pixel colours if your tool can, and call the result an estimate. Within 0.3 of the limit, ask the builder to check the real values. |
+| Button has words | A button shows only a spinner or an unclear icon | Look at each button, also in its loading state if shown |
+| Labels fit on one line | A short label or unit wraps | Look at each label |
+| Text stays inside the screen | Text is cut off or overlaps | Look at every edge and container |
+| Matching rows | Rows of the same kind have uneven height or alignment | Compare them |
+| Tap targets | A control is smaller than 44 by 44px | Only from code or a running app. From a screenshot, say Cannot tell. |
+
+Calculate contrast with the WCAG formula, using code if your tool can run it. Do not estimate a ratio by eye. If you cannot read the colours or calculate, the result is Cannot tell.
+
+In the review, add a table headed "Checks" to each screen tab, below the numbered changes, with Check, Before, After and a short detail. A Fail that matters becomes a numbered change. Give it a source from the list in "Sources": the matching principle, or "AI suggestion". For contrast, say in the text that the limit is WCAG AA.
+
+**Check your own mockups too.** Run the same checks on every After screen before showing it, and fix what fails. If your tool can open the HTML in a browser, also confirm nothing overflows, the page does not scroll sideways at 390px wide, no card sits inside another card, and the page makes no network requests. If it cannot, say these were not run. These results describe your mockup, not the builder's app.
+
 ## Sources, and what you may and may not claim
 
 Every finding and every recommendation must end with a source. Use exactly one of these labels:
@@ -75,7 +94,7 @@ Accuracy rules for what you see and quote:
 - **Check before you say something is missing.** Before you write that a button, label or control is absent, look at the screenshot again, including small icons next to text. If you are not sure, say "I could not see".
 - **Use quotation marks for Guide text only when the reference section gives it word for word.** The reference sections mostly paraphrase. Paraphrase the Guide in your own words, without quotation marks, and link the page.
 - **Do not claim how the wallet works inside.** You can only describe what the screens show. If a suggestion depends on how the wallet works, such as who opens a channel or what it costs, write it as a question for the builder, not as a fact.
-- **Do not make contrast, size or colour claims you have not measured.** Say "may be hard to read, please check contrast". Do not say it passes or fails.
+- **Do not make contrast, size or colour claims you have not measured.** If you measured them as described in "Fixed checks", give the number and say whether it is from code or estimated from a screenshot. If you could not measure, say "may be hard to read, please check contrast" and do not say it passes or fails.
 - **Keep it short enough to act on.** Give at most 8 numbered changes, ordered by importance, and merge findings that fix the same problem.
 
 Do not say a wallet is safe, secure or trustworthy. You can only say what a screen does or does not communicate.
