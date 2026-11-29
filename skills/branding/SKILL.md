@@ -75,6 +75,15 @@ If they keep their brand, record "Brand: kept" under `## Brand` and stop.
 
 Finish with: "Next: check a screen in this brand. Type: Begin UX review."
 
+## Keep Home up to date
+
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. After you write or update your page, update Home before you send your message.
+- If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
+- Replace only the JSON in its `data` block. Keep the other tiles as they are.
+- For your skill set `page` to the file you wrote, and `status` to `done`, or `confirm` if anything under `## To confirm` is still open for it.
+- Move `recommended` to the next skill that is not done, if there is one.
+- Copy the open questions from `## To confirm` into `confirm`.
+
 ## Sources
 
 - The reveal and its steps come from Twibbit's own brand mockups.

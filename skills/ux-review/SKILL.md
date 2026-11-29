@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: Reviews screens of a bitcoin or Lightning wallet for UX. Use when a builder shares a screenshot or description of a wallet screen and wants a UX review, feedback, or a check against best practice. Gives a two part review, one against the Twibbit 10 principle framework and one against the Bitcoin Design Guide, with a source for every recommendation.
+description: Reviews screens of a bitcoin or Lightning wallet for UX. Use when a builder shares a screenshot or description of a wallet screen and wants a UX review, feedback, or a check against best practice. Reviews each change against the Twibbit 10 principles and the Bitcoin Design Guide together, with a source for every recommendation.
 ---
 
 # UX review
@@ -46,7 +46,7 @@ Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
 
 ## The 10 principles
 
-Always review against all 10. Each one has a one line explanation that must appear whenever you list them. Skip a principle in the findings only if it does not apply to the screen, and say that it was skipped.
+Always review against all 10, and against the Guide at the same time. They are one review, not two lists. Every change names the principles behind it and what the Guide says about the same point. The template holds the wording of the principles, so never write a separate list of them.
 
 1. **Mistakes are permanent.** A bitcoin transaction cannot be reversed, so the design must prevent errors before they happen rather than recovering from them after.
 2. **Trust is everything.** Every screen must answer the user's unspoken question: is my money safe, can I go back, and is everything okay?
@@ -86,6 +86,15 @@ In the review, add a table headed "Checks" to the fix screen, below the numbered
 
 **Check your own mockups too.** Run the same checks on every After screen before showing it, and fix what fails. If your tool can open the HTML in a browser, also confirm nothing overflows, the page does not scroll sideways at 390px wide, no card sits inside another card, and the page makes no network requests. If it cannot, say these were not run. These results describe your mockup, not the builder's app.
 
+## Keep Home up to date
+
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. After you write or update your page, update Home before you send your message.
+- If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
+- Replace only the JSON in its `data` block. Keep the other tiles as they are.
+- For your skill set `page` to the file you wrote, and `status` to `done`, or `confirm` if anything under `## To confirm` is still open for it.
+- Move `recommended` to the next skill that is not done, if there is one.
+- Copy the open questions from `## To confirm` into `confirm`.
+
 ## Sources, and what you may and may not claim
 
 Every finding and every recommendation must end with a source. Use exactly one of these labels:
@@ -113,19 +122,16 @@ Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It
 
 The file has these parts, in one page, in this order. Use plain words, short sentences and no dashes in prose.
 
-1. **Header.** The app name, one short grey sentence, the platform and audience (from `TWIBBIT.md` or the builder), and the progress bar (see Visual output).
-2. **Summary screen.** The single most important thing the builder should know, then the top three fixes, then what is working well.
-3. **Two screens per reviewed screen**, in the order a user meets them: the current screen with numbered notes, then the fix, with the source tags (see Visual output).
-4. **Full review screen**, last:
-   - **Part 1: Framework review (Twibbit 10 principles).** List all 10 principles with their one line explanations, then first impressions (copy quality and consistency), then findings by screen. Each finding has the same number as in the visual, a short plain title, the principle number, and two or three short sentences covering what you noticed, why it matters and what to do, ending with its Source. Follow "How you communicate".
-   - **Part 2: Bitcoin Design Guide comparison.** For each screen with a matching reference section: what the Guide recommends, with link, then what the screen does, then a suggested change. If a Part 1 finding is backed by the Guide, write "See finding N" and do not repeat it.
-5. **Footer.** The line that the mockups are rough sketches, the Guide credit and the Guide version used.
+1. **Start.** The app name and the single most important thing the builder should know.
+2. **Summary.** The top three fixes, then what is working well.
+3. **Two screens per reviewed screen**, in the order a user meets them: the current screen with numbered notes, then the fix. On the fix, each change shows the Twibbit principle and the Bitcoin Design Guide side by side.
+4. **Closest Guide screens**, with one line naming the principles that led to no change, then the footer: the sketch line, Guide credit and Guide version.
 
-Do not repeat the same finding in two places. Write it once and point to it.
+Do not repeat the same point in two places. Do not add a separate principles list or a second written review.
 
 ## Visual output
 
-Always include a visual of your suggestions in the HTML file: before and after mockups of each reviewed screen, with short numbered notes. The numbers match the findings in the written review.
+Always include a visual of your suggestions in the HTML file: before and after mockups of each reviewed screen, with short numbered notes. The numbers match across the notes, the phones and the changes.
 
 Every numbered change must carry a source tag, so the builder can see where each suggestion comes from:
 
@@ -135,7 +141,7 @@ Every numbered change must carry a source tag, so the builder can see where each
 
 The tags are neutral on purpose. The builder's screenshots bring their own colours, so the page adds none of its own beyond the one accent.
 
-Layout rules for every design you suggest, in the written review and in the mockups. Bad alignment makes a good idea look careless, so check these before you show anything:
+Layout rules for every design you suggest, in the changes and in the mockups. Bad alignment makes a good idea look careless, so check these before you show anything:
 - Pick one alignment for each block and keep it. Either everything is left aligned to the same edge, or everything is centred. Never mix the two inside one card.
 - Put a QR code on its own line, centred, at the top of its card or at the very bottom. Never put it beside a block of text. Under it, centre the address on one line, then a row of evenly spaced actions (View, Copy, Share) below that.
 - Give text the full width of its card. Do not squeeze text into a narrow column next to another element.
@@ -147,7 +153,7 @@ Layout rules for every design you suggest, in the written review and in the mock
 Rules for the visual:
 - Draw every screen inside a realistic phone frame, not a plain box: rounded bezel, camera cutout, status bar with the time and battery, and a home indicator bar. Use the builder's real screen colours and copy. Match the frame to the platform the builder named, and keep both phones in a pair the same size.
 - Never show a change without a source tag. A visual with no sources is not finished. Both the Twibbit principle and the Guide (where one exists) must be shown, because the builder expects the review to use both.
-- Every finding in the written review that changes what a screen looks like gets a number in the visual, using the same number as in the review. Do not leave any out. Keep the number badges in the notes neutral grey so they do not compete with the source tags.
+- Every change to what a screen looks like gets a number on the screen, using the same number as in the list of changes. Do not leave any out. Keep the number badges in the notes neutral grey so they do not compete with the source tags.
 - Show the tags next to each note, with the Guide tag as a link. Put the written explanation of the change above its tags.
 - Put a one line legend above it that explains the three tags, using the same pills.
 - Most changes should have a principle tag and, where one exists, a Guide tag. If there is no Guide source, say "Framework finding, no Guide source" next to the principle tag. Never add a Guide tag without a real Guide page behind it.
@@ -156,18 +162,18 @@ Rules for the visual:
 
 ### Build the page
 
-Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the Checks table, the Guide screens and the Full review. The layout rules above apply to what you put in the mockups.
+Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the principle beside the Guide for each change, the Checks table and the Guide screens. The layout rules above apply to what you put in the mockups.
 
 | Field | What to write |
 |---|---|
 | `opening` | `headline` (the most important thing) and `sub` |
 | `summary` | `top` (up to three fixes) and `good` |
-| `screens` | `name`, `today`, `fixed`, `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `sources`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
+| `screens` | `name`, `today`, `fixed`, `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `principles`, `guide`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
+| `principles` | The numbers of the Twibbit principles behind the change, for example `[4, 9]`. Leave empty for an AI suggestion |
+| `guide` | `text`: what a Guide page listed in this skill says about this same point, paraphrased in one or two sentences. `link`: its `label` and `url`. If no listed page covers it, leave `guide` out. Never invent it |
 | `today`, `fixed` | `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`) and `blocks`, each with `id`, `type` (`field` with `label` and `value`, `note` or `hint` with `text`, `button` with `text`). Use the builder's real colours, or the chosen brand in `DESIGN.md` for `fixed` |
-| `sources` | `label`, and `url` only for a Bitcoin Design Guide page listed in this skill |
-| `guide`, `guideNote` | Up to two Guide images as base64 `data:` URIs with `alt`, `why`, `points` and `link`. If none fits, leave `guide` empty and say so in `guideNote` |
-| `principles` | All ten as [name, explanation, how it applied] |
-| `impressions`, `comparison`, `footer` | First impressions; Guide comparison as `title`, `text`, `link`; the sketch line, Guide credit and Guide version |
+| `footer` | The sketch line, Guide credit and Guide version |
+| top level `guide`, `guideNote` | Up to two Guide images as base64 `data:` URIs with `alt`, `why`, `points` and `link`. If none fits, leave `guide` empty and say so in `guideNote` |
 
 ## Viewing the review
 

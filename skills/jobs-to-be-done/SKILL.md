@@ -105,6 +105,15 @@ Then add to `TWIBBIT.md`, under a `## Jobs to be done` heading: whether the inte
 
 Finish with: "Next: test these jobs with real people, or review a screen against them. Which one?"
 
+## Keep Home up to date
+
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. After you write or update your page, update Home before you send your message.
+- If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
+- Replace only the JSON in its `data` block. Keep the other tiles as they are.
+- For your skill set `page` to the file you wrote, and `status` to `done`, or `confirm` if anything under `## To confirm` is still open for it.
+- Move `recommended` to the next skill that is not done, if there is one.
+- Copy the open questions from `## To confirm` into `confirm`.
+
 ## Sources
 
 - The forces, job statement format, extraction steps and requirements come from the Vibe Design skill's jobs to be done stages.

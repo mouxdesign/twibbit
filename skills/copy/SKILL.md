@@ -83,6 +83,15 @@ Then stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. 
 
 When you share the page, finish with: "Pick the words you want, then paste the line into the chat." After you save their choices, ask: "Want me to review the whole screen next, or check more copy?"
 
+## Keep Home up to date
+
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. After you write or update your page, update Home before you send your message.
+- If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
+- Replace only the JSON in its `data` block. Keep the other tiles as they are.
+- For your skill set `page` to the file you wrote, and `status` to `done`, or `confirm` if anything under `## To confirm` is still open for it.
+- Move `recommended` to the next skill that is not done, if there is one.
+- Copy the open questions from `## To confirm` into `confirm`.
+
 ## Sources
 
 - The copy first approach, the non native English speaker lens and the privacy lens come from the [VibeDesignSkillBitcoin](https://github.com/mouxdesign/VibeDesignSkillBitcoin) skill.
