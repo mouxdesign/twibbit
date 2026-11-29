@@ -83,6 +83,10 @@ Look at the screenshot from question 2 and pick the one main colour the wallet u
 
 After saving `TWIBBIT.md`, write `twibbit-brief.html` next to it from [`brief-template.html`](brief-template.html). Fill in each placeholder with the builder's answers. The wallet name goes in `{{PROJECT_NAME}}`, the large title at the top of the page. The primary colour goes in `{{ACCENT}}` (hex), `{{ACCENT_RGB}}` (the same colour as three numbers, for example `188,102,15`) and `{{ACCENT_LIGHT}}` (a lighter tint of it, used for text and icons on the dark page), so the brief uses the builder's own accent colour. It must be a single self-contained file with no external requests, so nothing leaves the builder's machine. Capitalise the first letter of each answer you write into the files.
 
+**Open the page beside the conversation.** Do this every time you write or update `twibbit-brief.html`, before you send a message about it.
+- If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything and do not start a server for this.
+- If your tool cannot, or you are not sure it worked, do not say the page is open. Give the clickable file link and one line: "Open it in a side panel if your tool has one, or double click it to open it in your browser."
+
 Then send this message, with real links to both files. Keep the wording and the order. Fill in nothing else.
 
 > Thanks. That's everything I need.

@@ -145,15 +145,18 @@ The visual shares the design of the Twibbit brief page (`twibbit-brief.html`): c
 - **Works on a phone.** Cards stack to one column on a narrow screen, and the page never scrolls sideways.
 
 
-## Viewing the review (optional live preview)
+## Viewing the review
 
-After you write `ux-review-[app-name].html`, tell the builder how to open it. Offer the option that fits where they work.
+After you write or update `ux-review-[app-name].html`, open it beside the conversation.
+- If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything. Opening the file needs no server.
+- Always give the clickable file link too.
+- If your tool cannot show it, or you are not sure it worked, do not say it is open. Suggest the option that fits where they work.
 
 - **Any tool, no setup.** Double click the file to open it in a browser.
 - **A live preview that refreshes as the file changes (Claude Code or any other tool).** This skill folder includes `live-preview/serve-live.py`. **Ask the builder first.** Only if they say yes, run it from the skill folder, for example `python3 .claude/skills/ux-review/live-preview/serve-live.py <folder holding the review> 8080`, give them the link `http://localhost:8080/ux-review-[app-name].html`, and tell them how to stop it (Ctrl+C, or end the process). It listens on this computer only and serves only that folder. Never start it without asking.
 - **In Buzz.** Buzz users can add two optional plugins from the Twibbit repo, in `buzz/plugins/`. `twibbit.html-preview` opens a shared HTML file in a side panel beside the conversation. `twibbit.live-preview` opens a `localhost` link in a side panel and works with the live preview above (macOS desktop). The builder installs them in Buzz under Settings, Plugins, Manage plugins. Do not try to install a plugin for them. Say that these plugins are early and optional.
 
-Keep this short in the chat: one or two lines on how to open the review, then stop.
+Keep this short in the chat: one or two lines on where the review is or how to open it, then stop.
 
 ---
 
