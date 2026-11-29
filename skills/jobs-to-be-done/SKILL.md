@@ -77,7 +77,7 @@ End with a table: Job number, Job statement (short), Evidence from, Priority.
 
 ## Output
 
-Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file, no scripts and no external requests. Match the design of `twibbit-brief.html` and use `Primary colour` from `TWIBBIT.md` as the only accent. Tabs: Core finding, Jobs, Requirements, Interviews.
+Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
 Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 

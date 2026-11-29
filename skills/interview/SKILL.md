@@ -82,7 +82,7 @@ Look at the screenshot from question 2 and pick the one main colour the wallet u
 
 ### Show a visual summary
 
-After saving `TWIBBIT.md`, write `twibbit-brief.html` next to it from [`brief-template.html`](brief-template.html). First delete the comment at the top of the template, after reading it. Then fill in each placeholder with the builder's answers. The wallet name goes in `{{PROJECT_NAME}}`, the large title at the top of the page. The primary colour goes in `{{ACCENT}}` (hex), `{{ACCENT_RGB}}` (the same colour as three numbers, for example `188,102,15`) and `{{ACCENT_LIGHT}}` (the accent mixed with 35 percent white, used for text and icons on the dark page), so the brief uses the builder's own accent colour. It must be a single self-contained file with no external requests, so nothing leaves the builder's machine. Capitalise the first letter of each answer you write into the files.
+After saving `TWIBBIT.md`, write `twibbit-brief.html` next to it from [`brief-template.html`](brief-template.html). Copy the template, then replace only the JSON in its `data` block with the builder's answers. The comment at the top of the template explains each field. Write every `<` in the JSON as `\u003c`. The page shows three brief screens, then a screen headed "Here's what we'd recommend". It is a single self-contained file with no external requests, so nothing leaves the builder's machine. Capitalise the first letter of each answer you write into the files. Keep the three question headings as the template has them.
 
 **Open the page beside the conversation.** Do this every time you write or update `twibbit-brief.html`, before you send a message about it.
 - If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything and do not start a server for this.
@@ -127,7 +127,7 @@ Order:
 3. A skill that does not exist yet in the builder's Twibbit folder can never be first. The priority is the first skill in the order that exists. Keep the missing ones in the list, marked "Coming soon".
 4. If the builder only wants a UX review, the priority is `ux-review`. Keep the others as optional.
 
-The brief page already shows this order on its Next steps tab: four cards, card 1 is the priority, cards 2 to 4 are optional, each with a one line reason from the builder's answers. Fill it in when you write the brief, and fix it if the builder's corrections change the order. For a skill with no reason in the answers, write one line on what it does.
+The brief page shows this order on its last screen: the priority skill as the recommended card, with the other three below it. Tapping one shows what to type, with a copy button. Fill `next` when you write the brief, and fix it if the builder's corrections change the order. The recommended `why` is one line from the builder's answers.
 
 Then send this message. Keep the wording and the order. Change only the skill names, the reasons and the last line:
 
@@ -137,7 +137,7 @@ Then send this message. Keep the wording and the order. Change only the skill na
 > 2. **[Skill] (optional).** [One sentence reason.]
 > 3. **[Skill] (optional, coming soon).** [One sentence reason.]
 >
-> Your full list is on the Next steps tab of `twibbit-brief.html`.
+> Your full list is on the Next steps screen of `twibbit-brief.html`.
 >
 > Let's go into the [priority skill] now. Should we get started?
 

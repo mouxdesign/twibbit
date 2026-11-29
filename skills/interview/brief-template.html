@@ -1,125 +1,70 @@
 <!DOCTYPE html>
 <!--
-Twibbit brief template. The interview skill fills every {{PLACEHOLDER}} with the
-builder's answers and saves the result as twibbit-brief.html. One file, no external
-requests, no scripts. Escape any HTML in the answers. Capitalise the first letter of
-each answer. For empty answers write "Not answered yet".
-{{PROJECT_NAME}} is the wallet name (question 1). {{ACCENT}}, {{ACCENT_RGB}} and
-{{ACCENT_LIGHT}} come from the primary colour in the screenshot (question 2).
-{{AUDIENCE_PILLS}} is one <span class="chip sec"> per short phrase.
-The Next steps tab has four cards, one per Twibbit skill, in the order the interview
-skill chose (see "Route the builder"). Card 1 is the priority. It is highlighted and has
-a line saying what to type. Cards 2 to 4 are optional. For each card fill {{ROUTE_n_NAME}} and
-{{ROUTE_n_DESC}}. Fill {{ROUTE_n_ICON}} with the inner markup for that skill:
-  ux-review         <path d="M5 12h14M13 6l6 6-6 6"/>
-  jobs-to-be-done   <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>
-  branding          <path d="M4 20c3 0 4-1.5 4-3.5L18 6l-2-2L6 14c-2 0-2 3-2 6z"/>
-  copy              <path d="M5 7h14M5 12h14M5 17h9"/>
-{{ROUTE_1_CTA}} is what the builder types to start card 1, for example "Begin UX review".
- Each optional card
-has {{ROUTE_n_WHY}}, one line from the builder's answers, and {{ROUTE_n_STATUS}}, which is
-"Coming soon" for a skill that does not exist yet. For one that does, write what to type,
-for example: Type “Use the copy skill”
-For a skill that exists, set {{ROUTE_n_STATE}} to ready and {{ROUTE_n_STATUS_ICON}} to
-  <path d="M5 12.5l4.5 4.5L19 7.5"/>
-For a missing skill, leave {{ROUTE_n_STATE}} empty and set {{ROUTE_n_STATUS_ICON}} to
-  <circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/>
-A skill that does not exist yet is never card 1.
-Write all copy short and direct. No emoji, no jokes, no softening.
+Twibbit brief template. The interview skill replaces the sample JSON in the
+<script id="data"> block with the builder's answers and saves the page as
+twibbit-brief.html. Change nothing else. One file, no external requests.
+Inside the JSON write every "<" as <.
+
+brief:  exactly three screens. Each has "label", "question" and "rows" of
+        [name, answer]. Use "Not answered yet" for empty answers.
+next:   "recommended" is the priority skill: "name", "why", "say".
+        "others" are the remaining three skills in order: "name", "note", "say".
+        "say" is what the builder types. Use null for a skill that is not installed,
+        and set its note to "Coming soon".
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twibbit brief: {{PROJECT_NAME}}</title>
+<title>Twibbit brief</title>
 <style>
-  :root { --bg:#0a0a0a; --stage:#0a0a0a; --card:#161618; --card2:#1c1c1f; --line:rgba(255,255,255,.09); --text:#fff; --mid:#a3a3aa; --dim:#6c6c74; --accent:{{ACCENT}}; --accent-rgb:{{ACCENT_RGB}}; --accent-soft:rgba(var(--accent-rgb),.18); --accent-mid:{{ACCENT_LIGHT}}; --icon:{{ACCENT_LIGHT}}; --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; --mono:ui-monospace,Menlo,"SF Mono",monospace; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(circle, rgba(255,255,255,.16) 1.1px, transparent 1.6px) 0 0/32px 32px, var(--bg); color:var(--text); font:16px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
-  .stage { max-width:1040px; margin:24px auto; padding:72px 32px 48px; background:radial-gradient(circle, rgba(255,255,255,.16) 1.1px, transparent 1.6px) 0 0/32px 32px, var(--stage); border-radius:32px; }
-  header { text-align:center; }
-  .eyebrow { font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin:0 0 20px; }
-  h1 { font:400 clamp(44px,8vw,88px)/1.02 var(--serif); letter-spacing:-.03em; margin:0 0 20px; }
-  .lede { color:var(--mid); max-width:520px; margin:0 auto; }
-
-  .tabs input { position:absolute; opacity:0; pointer-events:none; }
-  .pills { position:sticky; top:16px; z-index:10; display:flex; justify-content:center; gap:4px; width:max-content; max-width:100%; margin:44px auto 10px; padding:5px; background:rgba(255,255,255,.07); -webkit-backdrop-filter:blur(22px) saturate(1.6); backdrop-filter:blur(22px) saturate(1.6); border:1px solid rgba(255,255,255,.14); border-radius:999px; box-shadow:0 12px 40px rgba(0,0,0,.55), 0 0 28px rgba(var(--accent-rgb),.18), inset 0 1px 0 rgba(255,255,255,.18); }
-  .pills label { display:flex; align-items:center; gap:8px; padding:9px 20px; border-radius:999px; color:var(--mid); font-size:15px; cursor:pointer; transition:background .25s,color .25s,box-shadow .25s; }
-  .pills label svg { width:18px; height:18px; stroke:var(--icon); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .pills label:hover { color:var(--mid); }
-  .hint { text-align:center; color:var(--dim); font-size:13px; margin:0 0 40px; }
-  .panel { display:none; }
-  #t1:checked ~ .panels .p1, #t2:checked ~ .panels .p2, #t3:checked ~ .panels .p3 { display:block; animation:fade .35s ease; }
-  #t1:checked ~ .pills label[for=t1], #t2:checked ~ .pills label[for=t2], #t3:checked ~ .pills label[for=t3] { background:rgba(255,255,255,.14); color:#fff; box-shadow:0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.22); }
-  #t1:focus-visible ~ .pills label[for=t1], #t2:focus-visible ~ .pills label[for=t2], #t3:focus-visible ~ .pills label[for=t3] { outline:2px solid var(--accent); outline-offset:2px; }
-  @keyframes fade { from { opacity:.3; } to { opacity:1; } }
-
-  /* Every box is the same size */
-  .grid { display:grid; grid-template-columns:repeat(2,1fr); grid-auto-rows:260px; gap:16px; }
-  .card { position:relative; background:var(--card); border-radius:20px; padding:24px 28px; overflow:hidden; }
-  .head { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
-  .ic { width:40px; height:40px; flex:none; border-radius:12px; background:var(--accent-soft); display:grid; place-items:center; }
-  .ic svg { width:20px; height:20px; stroke:var(--icon); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .t { margin:0; font:600 19px/1.25 "Inter",-apple-system,sans-serif; letter-spacing:-.01em; color:#fff; }
-  .d { margin:0 0 14px; color:var(--mid); font-size:15px; line-height:1.45; }
-  .v { margin:0; font-size:17px; line-height:1.4; color:#fff; }
-  .v.mono { font:500 16px/1.4 var(--mono); }
-  .li { display:flex; align-items:center; gap:12px; margin:8px 0 0; font-size:16px; color:#fff; }
-  .li svg { width:18px; height:18px; flex:none; stroke:var(--icon); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .chip { display:inline-block; padding:5px 14px; border-radius:999px; border:1px solid rgba(var(--accent-rgb),.5); background:var(--accent-soft); color:var(--accent-mid); font-size:15px; font-weight:500; }
-
-  .float { position:sticky; bottom:20px; z-index:10; display:block; margin:28px auto 0; width:min(100%,460px); padding:16px; text-align:center; font-weight:600; font-size:17px; color:#fff; cursor:pointer; background:rgba(255,255,255,.08); -webkit-backdrop-filter:blur(22px) saturate(1.6); backdrop-filter:blur(22px) saturate(1.6); border:1px solid rgba(255,255,255,.14); border-radius:999px; box-shadow:0 12px 40px rgba(0,0,0,.55), 0 0 28px rgba(var(--accent-rgb),.18), inset 0 1px 0 rgba(255,255,255,.18); }
-  .float:hover { background:rgba(255,255,255,.13); }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip.sec { border-color:rgba(245,185,66,.55); background:rgba(245,185,66,.15); color:#fbdc9a; }
-  /* Selected state and tags */
-  .card.selected { box-shadow:0 0 0 1.5px var(--accent), 0 0 36px rgba(var(--accent-rgb),.35); background:color-mix(in srgb, var(--accent) 14%, #161618); }
-  .tag { margin-left:auto; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.02em; background:var(--accent); color:#fff; }
-  .tag.amber { background:#2c2c30; color:#e8e8ec; border:1px solid rgba(255,255,255,.12); }
-  .chip { border-color:transparent; background:#eeeee8; color:#111; font-weight:600; padding:6px 16px; }
-  .chip.sec { border-color:rgba(255,255,255,.12); background:#2c2c30; color:#e8e8ec; }
-  .intro { text-align:center; color:var(--mid); margin:0 0 22px; }
-  .btn { display:inline-block; margin-top:4px; padding:12px 26px; border-radius:999px; background:#eeeee8; color:#111; font-weight:600; font-size:16px; }
-  .card.optional { border:1px dashed rgba(255,255,255,.14); background:#161618; }
-  .card.optional .t { color:#d6d6dc; }
-  .card.optional .tag { background:#2c2c30; color:#e8e8ec; }
-  .card.optional .ic { opacity:.8; }
-  .card.optional.ready { border:1px solid rgba(255,255,255,.28); }
-  .card.optional.ready .t { color:#fff; }
-  .check { max-width:760px; margin:48px auto 0; padding:18px 22px; border:1px solid var(--line); border-radius:16px; color:var(--mid); text-align:center; }
-  code { background:var(--card2); padding:1px 7px; border-radius:6px; font:13px var(--mono); color:var(--text); }
-  footer { margin-top:28px; color:var(--dim); font-size:13px; text-align:center; }
-  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .stage { margin:0; border-radius:0; padding:48px 18px 32px; } .pills label { padding:8px 12px; font-size:14px; } .pills label svg { display:none; } }
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#0a0a0a;color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:100%;max-width:920px;padding:72px 18px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+button{font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;border:0;border-radius:999px;padding:14px 30px;background:#eeeee8;color:#111;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.back{position:fixed;top:14px;left:16px;background:none;color:#a3a3aa;padding:8px 12px;font-size:14px}
+.dots{display:flex;gap:6px;margin-bottom:8px}.dots i{width:34px;height:4px;border-radius:2px;background:#333;overflow:hidden}.dots b{display:block;height:100%;background:#eeeee8}
+.where{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8a92;margin-bottom:14px}
+h1{font:400 clamp(34px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 8px}.sub{color:#a3a3aa;margin:0 0 28px;font-size:16px}.foot{margin-top:30px}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.list{width:100%;max-width:520px;text-align:left}.ans{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:#161618;color:#fff;border:1.5px solid transparent;border-radius:18px;padding:16px 20px;margin-bottom:10px;text-align:left}.ans small{display:block;color:#8a8a92;font-weight:500;font-size:13px}.ans em{font-style:normal;font-size:12px;color:#8a8a92;white-space:nowrap}.ans.flag{border-color:#eeeee8}.ans.flag em{color:#fff}
+.card{width:100%;max-width:460px;background:#161618;border:1.5px solid #eeeee8;border-radius:28px;overflow:hidden}.pick{display:grid;gap:6px;justify-items:center;width:100%;background:none;color:#fff;border-radius:0;padding:28px}.pick strong{font-size:26px}.pick span{color:#a3a3aa;font-weight:500}.pick .badge{font-size:12px;font-weight:600;color:#111;background:#eeeee8;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.say{margin:0 18px 18px;background:#000;border:1px dashed #555;border-radius:16px;padding:16px;display:grid;gap:10px;justify-items:center}.say small{color:#8a8a92;font-size:12px}.say code{font:18px ui-monospace,Menlo,monospace;user-select:all;overflow-wrap:anywhere}
+.or{color:#8a8a92;font-size:13px;margin:22px 0 0}.tiles{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}.tile{width:148px;min-height:96px;border-radius:20px;background:#161618;color:#fff;font-size:15px;padding:10px;border:1.5px solid transparent}.tile small{display:block;color:#8a8a92;font-weight:500;margin-top:4px}.tile[aria-expanded=true]{border-color:#eeeee8}.extra{margin-top:14px;width:100%;max-width:460px}.extra .say{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="stage">
-  <header>
-    <p class="eyebrow">Twibbit brief</p>
-    <h1>{{PROJECT_NAME}}</h1>
-    <p class="lede">Here's what you told us. Check each answer. Tell your agent what's wrong.</p>
-  </header>
-
-  <div class="tabs">
-    <input type="radio" name="tab" id="t1" checked>
-    <input type="radio" name="tab" id="t2">
-    <input type="radio" name="tab" id="t3">
-    <div class="pills">
-      <label for="t1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Project</label>
-      <label for="t2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg>Direction</label>
-      <label for="t3"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Next steps</label>
-    </div>
-    <p class="hint">Tap a tab</p>
-
-    <div class="panels">
-      <section class="panel p1"><div class="grid"><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10.5 18h3"/></svg></span><h3 class="t">What it does</h3></div><p class="d">Short overview of your app.</p><p class="v">{{WHAT_IT_DOES}}</p></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M13 3L6 13h5l-1 8 7-10h-5z"/></svg></span><h3 class="t">Wallet type</h3></div><p class="d">Lightning, on-chain or both.</p><span class="chip">{{WALLET_TYPE}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><h3 class="t">Build status</h3></div><p class="d">New build or existing product.</p><span class="chip">{{BUILD_STATUS}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><h3 class="t">Platform</h3></div><p class="d">Where people use it.</p><span class="chip">{{PLATFORM}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></svg></span><h3 class="t">Coding tool</h3></div><p class="d">Only to learn how builders work.</p><p class="v mono">{{CODING_TOOL}}</p></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 01-10 0zM12 16v5"/></svg></span><h3 class="t">Uses Buzz</h3></div><p class="d">Decides if we mention the Buzz plugins.</p><p class="v">{{USES_BUZZ}}</p></div></div><label class="float" for="t2">Next: Direction</label></section>
-      <section class="panel p2"><div class="grid"><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0111 0M16 6.5a3 3 0 010 5.5M17.5 14.5a5 5 0 013 4.5"/></svg></span><h3 class="t">Who it is for</h3></div><p class="d">Who you build this for.</p><div class="chips">{{AUDIENCE_PILLS}}</div></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M5 19V13M12 19V8M19 19V4"/></svg></span><h3 class="t">Bitcoin experience</h3></div><p class="d">How well your audience knows bitcoin.</p><span class="chip sec">{{AUDIENCE_LEVEL}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><h3 class="t">Audience clarity</h3></div><p class="d">How clearly you can describe them.</p><span class="chip sec">{{AUDIENCE_CLARITY}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M4 20c3 0 4-1.5 4-3.5L18 6l-2-2L6 14c-2 0-2 3-2 6z"/></svg></span><h3 class="t">Branding</h3></div><p class="d">Your colours, logo and look.</p><span class="chip">{{BRANDING}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="10" r="1"/><circle cx="14" cy="9" r="1"/><circle cx="15" cy="14" r="1"/></svg></span><h3 class="t">About the branding</h3></div><p class="d">What you have so far.</p><p class="v">{{BRANDING_DETAIL}}</p></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><h3 class="t">Design system</h3></div><p class="d">A shared set of components and rules.</p><span class="chip">{{DESIGN_SYSTEM}}</span></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3 class="t">Today's focus</h3></div><p class="d">What you want to work on now.</p><p class="v">{{WORK_TODAY}}</p></div><div class="card"><div class="head"><span class="ic"><svg  viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><h3 class="t">First screens to review</h3></div><p class="d">Where the review starts.</p><p class="v">{{SCREENS_FIRST}}</p></div></div><label class="float" for="t3">Next: Next steps</label></section>
-      <section class="panel p3"><p class="intro">Based on your answers, here's what we suggest. In this order. To use a skill, ask for it in the chat.</p><div class="grid"><div class="card selected"><div class="head"><span class="ic"><svg viewBox="0 0 24 24">{{ROUTE_1_ICON}}</svg></span><h3 class="t">{{ROUTE_1_NAME}}</h3><span class="tag">1 · Priority</span></div><p class="d">{{ROUTE_1_DESC}}</p><div class="li"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Type “{{ROUTE_1_CTA}}”</div></div><div class="card optional {{ROUTE_2_STATE}}"><div class="head"><span class="ic"><svg viewBox="0 0 24 24">{{ROUTE_2_ICON}}</svg></span><h3 class="t">{{ROUTE_2_NAME}}</h3><span class="tag">2 · Optional</span></div><p class="d">{{ROUTE_2_DESC}}</p><div class="li"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>{{ROUTE_2_WHY}}</div><div class="li"><svg viewBox="0 0 24 24">{{ROUTE_2_STATUS_ICON}}</svg>{{ROUTE_2_STATUS}}</div></div><div class="card optional {{ROUTE_3_STATE}}"><div class="head"><span class="ic"><svg viewBox="0 0 24 24">{{ROUTE_3_ICON}}</svg></span><h3 class="t">{{ROUTE_3_NAME}}</h3><span class="tag">3 · Optional</span></div><p class="d">{{ROUTE_3_DESC}}</p><div class="li"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>{{ROUTE_3_WHY}}</div><div class="li"><svg viewBox="0 0 24 24">{{ROUTE_3_STATUS_ICON}}</svg>{{ROUTE_3_STATUS}}</div></div><div class="card optional {{ROUTE_4_STATE}}"><div class="head"><span class="ic"><svg viewBox="0 0 24 24">{{ROUTE_4_ICON}}</svg></span><h3 class="t">{{ROUTE_4_NAME}}</h3><span class="tag">4 · Optional</span></div><p class="d">{{ROUTE_4_DESC}}</p><div class="li"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 11v5M12 8h.01"/></svg>{{ROUTE_4_WHY}}</div><div class="li"><svg viewBox="0 0 24 24">{{ROUTE_4_STATUS_ICON}}</svg>{{ROUTE_4_STATUS}}</div></div></div><label class="float" for="t1">Back to Project</label></section>
-    </div>
-  </div>
-
-  <div class="check">Anything wrong? Tell your agent. It updates this page and <code>TWIBBIT.md</code>.</div>
-  <footer>Saved in <code>TWIBBIT.md</code>. Every Twibbit skill reads it first.</footer>
-</div>
+<main id="app"><noscript>Open TWIBBIT.md to read your brief. This page needs scripts.</noscript></main>
+<script type="application/json" id="data">
+{"brief":[
+ {"label":"Your wallet","question":"Did we get your wallet right?","rows":[["Name","Example wallet"],["What it does","Not answered yet"],["Type","Lightning, mobile"],["Stage","An existing product"]]},
+ {"label":"Your target audience","question":"Did we get your target audience right?","rows":[["Who it is for","Not answered yet"],["Experience","Not answered yet"],["How clear","Not yet"]]},
+ {"label":"Today","question":"Did we get these right?","rows":[["Branding","Not answered yet"],["Design system","No"],["Focus","A UX review"],["First screen","Receive"]]}],
+ "next":{"recommended":{"name":"UX review","why":"Get fixes for a screen, with sources.","say":"Begin UX review"},
+ "others":[{"name":"Audience","note":"Optional","say":"Use the jobs to be done skill"},{"name":"Words","note":"Optional","say":"Use the copy skill"},{"name":"Branding","note":"Optional","say":"Use the branding skill"}]}}
+</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),app=document.getElementById("app");
+const S={s:0,flag:{},open:null,done:false};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function head(stage,part,where,h,sub){return `<div class="dots">${[0,1].map(i=>`<i><b style="width:${i<stage?100:i==stage?part*100:0}%"></b></i>`).join("")}</div><div class="where">${esc(where)}</div><h1>${esc(h)}</h1><p class="sub">${sub}</p>`}
+const say=c=>`<div class="say"><small>Type this in the chat</small><code>${esc(c)}</code><button data-copy="${esc(c)}">${S.done?"Copied ✓":"Copy to clipboard"}</button></div>`;
+function render(move){
+ let h="";const s=S.s;
+ if(s<3){const b=D.brief[s],flagged=b.rows.filter((r,i)=>S.flag[s+"-"+i]);
+  h=head(0,(s+1)/3,`Brief · ${s+1} of 3`,b.question,"Tap anything that's wrong.")+`<div class="list">${b.rows.map((r,i)=>{const on=S.flag[s+"-"+i];return `<button class="ans${on?" flag":""}" aria-pressed="${!!on}" data-flag="${s}-${i}"><span><small>${esc(r[0])}</small>${esc(r[1])}</span><em>${on?"⚑ To change":"Tap to flag"}</em></button>`}).join("")}${flagged.length?say(`Change my ${flagged[0][0].toLowerCase()} to …`):""}</div><div class="foot"><button data-go="${s+1}">${flagged.length?"I've told my agent":"That's right"}</button></div>`}
+ else{const r=D.next.recommended,o=D.next.others,i=S.open,t=typeof i=="number"?o[i]:null;
+  h=head(1,1,"Next steps","Here's what we'd recommend",i===null?"Tap it to get started.":"Copy the words and paste them in the chat.")+`<div class="card"><button class="pick" data-open="main" aria-expanded="${i=="main"}"><span class="badge">Recommended</span><strong>${esc(r.name)}</strong><span>${esc(r.why)}</span></button>${i=="main"?say(r.say):""}</div><p class="or">Or choose another</p><div class="tiles">${o.map((x,n)=>`<button class="tile" data-open="${n}" aria-expanded="${i===n}">${esc(x.name)}<small>${esc(x.note)}</small></button>`).join("")}</div>${t?`<div class="extra">${t.say?say(t.say):`<p class="sub">${esc(t.name)} isn't ready yet.</p>`}</div>`:""}`}
+ app.innerHTML=(s?`<button class="back" data-go="${s-1}">← Back</button>`:"")+h;
+ if(move)[...app.children].forEach(c=>{if(!c.classList.contains("back"))c.classList.add("rise")});
+}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go!==undefined){S.s=+d.go;S.open=null;S.done=false;render(true);scrollTo(0,0)}
+ else if(d.flag){S.flag[d.flag]=!S.flag[d.flag];S.done=false;render()}
+ else if(d.open!==undefined){S.open=d.open=="main"?"main":+d.open;S.done=false;render()}
+ else if(d.copy){const ok=()=>{S.done=true;render()},old=()=>{const a=document.createElement("textarea");a.value=d.copy;document.body.append(a);a.select();const r=document.execCommand("copy");a.remove();if(r)ok();else b.textContent="Select the words and copy"};
+  navigator.clipboard?navigator.clipboard.writeText(d.copy).then(ok,old):old()}});
+render(true);
+</script>
 </body>
 </html>

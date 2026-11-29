@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!--
+Twibbit brand reveal. The branding skill replaces the sample JSON in the
+<script id="data"> block and saves the page as brand-reveal-[app-name].html.
+Change nothing else. One file, no external requests. Inside the JSON write
+every "<" as <. The fields are explained in SKILL.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand reveal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#0a0a0a;color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;transition:background .8s}
+main{width:100%;max-width:1100px;padding:56px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+button{font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;border:0;border-radius:999px;padding:14px 30px;background:#eeeee8;color:#111;cursor:pointer}button:focus-visible{outline:3px solid #7fb2ff;outline-offset:2px}button.quiet{background:#2c2c30;color:#fff}
+.back{position:fixed;top:14px;left:16px;background:none;color:#a3a3aa;padding:8px 12px;font-size:14px}
+.dots{display:flex;gap:6px;margin-bottom:12px}.dots i{width:28px;height:4px;border-radius:2px;background:#333}.dots i.on{background:#eeeee8}
+h1{font:400 clamp(32px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 8px}.sub{color:#b9b9c0;margin:0 0 24px}
+.row{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap}.acts{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.phone{width:300px;min-height:640px;border:8px solid #29292d;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;text-align:left;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero{position:relative;min-height:200px;padding:44px 20px 14px}.hero svg{position:absolute;inset:0;width:100%;height:100%}.hero h2,.hero p{position:relative;margin:0;max-width:78%}.hero h2{font-size:40px;line-height:1;margin-bottom:8px}
+.body{padding:0 18px;flex:1}.note{padding:12px;margin:8px 0;font-size:13.5px;border:1.5px solid;border-radius:10px}.field{display:grid;grid-template-columns:104px 1fr;gap:6px;padding:15px 0;border-bottom:1px solid}.act{margin:14px 18px 22px;padding:15px;text-align:center;font-weight:700;border-radius:26px;min-height:52px}
+.chips{max-width:280px;text-align:left}.chips p{background:#161618;border-radius:16px;padding:14px 16px;margin:0 0 10px;animation:rise .6s both}.chips p:nth-child(2){animation-delay:.5s}.chips p:nth-child(3){animation-delay:1s}
+.tile{width:230px;height:230px;border-radius:28px;font-size:30px;padding:18px;border:1px solid rgba(255,255,255,.25)}
+.choose{background:none;color:#fff;border-radius:30px;padding:8px}.choose:hover{background:rgba(255,255,255,.08)}.choose .phone{zoom:.62}
+.info{background:#161618;border-radius:24px;padding:24px;width:280px;text-align:left}.sw{display:flex;gap:10px}.sw span{width:40px;height:40px;border-radius:50%;border:1px solid #555}.say{margin-top:20px;background:#000;border:1px dashed #555;border-radius:16px;padding:14px 24px;font:17px ui-monospace,Menlo,monospace;user-select:all}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"><noscript>This page needs scripts.</noscript></main>
+<script type="application/json" id="data">
+{"name":"Example wallet",
+"today":{"title":"Receive","sub":"","note":"Sample notice.","fields":[["Amount","0"]],"button":"Continue","notes":["Sample observation."],
+ "theme":{"bg":"#151314","text":"#ffffff","muted":"#a3a3aa","accent":"#555555","onAccent":"#ffffff","font":"sans-serif"}},
+"questions":[{"ask":"How should it speak?","options":[{"label":"Loud","bg":"#ffe14a","color":"#111111"},{"label":"Quiet","bg":"#111111","color":"#d9b45b"}]},
+ {"ask":"What should it feel like?","options":[{"label":"Electric","bg":"#1d2d7d","color":"#ffe14a"},{"label":"Warm","bg":"#ff4d1f","color":"#111111"}]}],
+"directions":[
+ {"name":"One","idea":"Sample idea.","picks":["Loud","Electric"],"title":"Receive","sub":"Sample line","note":"Sample notice.","fields":[["Amount","0"]],"button":"Continue","type":"Sans","voice":"Go.","art":"","theme":{"bg":"#070b1f","text":"#ffffff","muted":"#aab4e8","accent":"#ffe14a","onAccent":"#070b1f","font":"sans-serif"}},
+ {"name":"Two","idea":"Sample idea.","picks":["Quiet"],"title":"Receive","sub":"Sample line","note":"Sample notice.","fields":[["Amount","0"]],"button":"Continue","type":"Serif","voice":"Yours.","art":"","theme":{"bg":"#0d0b08","text":"#f2ead8","muted":"#b3a98f","accent":"#d9b45b","onAccent":"#14100a","font":"Georgia, serif"}},
+ {"name":"Three","idea":"Sample idea.","picks":["Loud","Warm"],"title":"Receive","sub":"Sample line","note":"Sample notice.","fields":[["Amount","0"]],"button":"Continue","type":"Rounded","voice":"Hi.","art":"","theme":{"bg":"#f6f0e4","text":"#161310","muted":"#5c544a","accent":"#ff4d1f","onAccent":"#161310","font":"Futura, sans-serif"}}]}
+</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),app=document.getElementById("app");
+let step=0,picks=[],chosen=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const css=v=>String(v).replace(/[;<>{}]/g,"").replace(/"/g,"'");
+function phone(d){const t=d.theme;return `<div class="phone" style="background:${css(t.bg)};color:${css(t.text)};font-family:${css(t.font)}"><div class="hero"${d.art?"":' style="background:'+css(t.accent)+';color:'+css(t.onAccent)+';min-height:110px"'}>${d.art||""}<h2>${esc(d.title)}</h2><p style="color:${d.art?css(t.accent):"inherit"}">${esc(d.sub||"")}</p></div><div class="body"><div class="note" style="border-color:${css(t.accent)}">${esc(d.note)}</div>${d.fields.map(f=>`<div class="field" style="border-color:${css(t.muted)}55"><b style="color:${css(t.accent)}">${esc(f[0])}</b><span style="color:${css(t.muted)}">${esc(f[1])}</span></div>`).join("")}</div><div class="act" style="background:${css(t.accent)};color:${css(t.onAccent)}">${esc(d.button)}</div></div>`}
+function order(){const n=d=>d.picks.filter(p=>picks.includes(p)).length;return D.directions.map((d,i)=>[d,i]).sort((a,b)=>n(a[0])-n(b[0])||a[1]-b[1]).map(a=>a[0])}
+const btn=(t,a,q)=>`<button data-a="${a}"${q?' class="quiet"':""}>${t}</button>`;
+function render(){let h="",bg="#0a0a0a";const O=order(),q=D.questions.length,first=q+1,compare=first+3,last=compare+1;
+ const dot=step==0?0:step<=q?1:step<compare?2:step==compare?3:4;
+ if(step==0)h=`<h1>This is ${esc(D.name)} today</h1><p class="sub">Let's look at it honestly.</p><div class="row">${phone(D.today)}<div class="chips">${D.today.notes.slice(0,3).map(n=>`<p>${esc(n)}</p>`).join("")}</div></div><div class="acts">${btn("Find my feel","next")}</div>`;
+ else if(step<=q){const x=D.questions[step-1];h=`<h1>${esc(x.ask)}</h1><p class="sub">Pick with your gut. ${step} of ${q}.</p><div class="row">${x.options.map(o=>`<button class="tile" data-pick="${esc(o.label)}" style="background:${css(o.bg)};color:${css(o.color)}">${esc(o.label)}</button>`).join("")}</div>`}
+ else if(step<compare){const d=O[step-first];bg=d.theme.bg;h=`<h1 style="color:${css(d.theme.text)}">${esc(d.name)}</h1><p class="sub" style="color:${css(d.theme.muted)}">${esc(d.idea)}${step==compare-1?"<br><b>Closest to your picks</b>":""}</p>${phone(d)}<div class="acts">${btn(step<compare-1?"Show me the next one":"Compare all three","next")}</div>`}
+ else if(step==compare)h=`<h1>Which one is you?</h1><p class="sub">Tap a screen to choose it.</p><div class="row">${O.map((d,i)=>`<button class="choose" data-choose="${i}" aria-label="Choose ${esc(d.name)}">${phone(d)}<b>${esc(d.name)}</b></button>`).join("")}</div><div class="acts">${btn("Keep my brand","keep",1)}</div>`;
+ else if(chosen){const d=chosen;h=`<h1>Meet your new ${esc(D.name)}</h1><p class="sub">${esc(d.name)}. Before and after.</p><div class="row">${phone(D.today)}${phone(d)}<div class="info"><h3>${esc(d.name)}</h3><p>${esc(d.idea)}</p><div class="sw">${["accent","bg","text"].map(k=>`<span style="background:${css(d.theme[k])}"></span>`).join("")}</div><p>${esc(d.type)}</p><p><b>${esc(d.voice)}</b></p></div></div><div class="say">I choose ${esc(d.name)}</div><p class="sub">Copy this into the chat to keep it.</p><div class="acts">${btn("See the others","compare",1)}${btn("Start again","restart",1)}</div>`}
+ else h=`<h1>Your brand stays</h1><p class="sub">Nothing changes.</p><div class="say">Keep my brand</div><div class="acts">${btn("See the designs again","compare",1)}</div>`;
+ document.body.style.background=bg;app.innerHTML=(step?`<button class="back" data-a="back">← Back</button>`:"")+`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dot?"on":""}"></i>`).join("")}</div>`+h;
+ [...app.children].forEach(c=>{if(!c.classList.contains("back")&&!c.classList.contains("dots"))c.classList.add("rise")});scrollTo(0,0)}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,compare=D.questions.length+4;
+ if(d.pick!==undefined){picks[step-1]=d.pick;step++}
+ else if(d.choose!==undefined){chosen=order()[+d.choose];step=compare+1}
+ else if(d.a=="next")step++;else if(d.a=="back")step--;else if(d.a=="keep"){chosen=null;step=compare+1}else if(d.a=="compare")step=compare;else{step=0;picks=[];chosen=null}
+ render()});
+render();
+</script>
+</body>
+</html>

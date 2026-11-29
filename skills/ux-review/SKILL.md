@@ -74,7 +74,7 @@ Run these on every screen, after reading the words. Each result is Pass, Fail or
 
 Calculate contrast with the WCAG formula, using code if your tool can run it. Do not estimate a ratio by eye. If you cannot read the colours or calculate, the result is Cannot tell.
 
-In the review, add a table headed "Checks" to each screen tab, below the numbered changes, with Check, Before, After and a short detail. A Fail that matters becomes a numbered change. Give it a source from the list in "Sources": the matching principle, or "AI suggestion". For contrast, say in the text that the limit is WCAG AA.
+In the review, add a table headed "Checks" to the fix screen, below the numbered changes, with Check, Before, After and a short detail. A Fail that matters becomes a numbered change. Give it a source from the list in "Sources": the matching principle, or "AI suggestion". For contrast, say in the text that the limit is WCAG AA.
 
 **Check your own mockups too.** Run the same checks on every After screen before showing it, and fix what fails. If your tool can open the HTML in a browser, also confirm nothing overflows, the page does not scroll sideways at 390px wide, no card sits inside another card, and the page makes no network requests. If it cannot, say these were not run. These results describe your mockup, not the builder's app.
 
@@ -101,14 +101,14 @@ Do not say a wallet is safe, secure or trustworthy. You can only say what a scre
 
 ## Output
 
-Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other files, no external fonts, images, styles or scripts, and no network requests. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
+Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other files, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
 
 The file has these parts, in one page, in this order. Use plain words, short sentences and no dashes in prose.
 
-1. **Header.** The app name, one short grey sentence, the platform and audience (from `TWIBBIT.md` or the builder), and the pill bar for switching tabs (see Visual output): Summary first, then one pill per reviewed screen, then Full review last.
-2. **Summary tab.** The single most important thing the builder should know, then the top three fixes, then what is working well.
-3. **One tab per reviewed screen**, in the order a user meets them. Each tab has the before and after phones and the numbered changes with their source tags (see Visual output).
-4. **Full review tab**, last:
+1. **Header.** The app name, one short grey sentence, the platform and audience (from `TWIBBIT.md` or the builder), and the progress bar (see Visual output).
+2. **Summary screen.** The single most important thing the builder should know, then the top three fixes, then what is working well.
+3. **Two screens per reviewed screen**, in the order a user meets them: the current screen with numbered notes, then the fix, with the source tags (see Visual output).
+4. **Full review screen**, last:
    - **Part 1: Framework review (Twibbit 10 principles).** List all 10 principles with their one line explanations, then first impressions (copy quality and consistency), then findings by screen. Each finding has the same number as in the visual, a short plain title, the principle number, and two or three short sentences covering what you noticed, why it matters and what to do, ending with its Source. Follow "How you communicate".
    - **Part 2: Bitcoin Design Guide comparison.** For each screen with a matching reference section: what the Guide recommends, with link, then what the screen does, then a suggested change. If a Part 1 finding is backed by the Guide, write "See finding N" and do not repeat it.
 5. **Footer.** The line that the mockups are rough sketches, the Guide credit and the Guide version used.
@@ -117,7 +117,7 @@ Do not repeat the same finding in two places. Write it once and point to it.
 
 ## Visual output
 
-Always include a visual of your suggestions in the HTML file. Use before and after mockups of each reviewed screen, side by side, with a short numbered note beside each pair. The numbers match the findings in the written review.
+Always include a visual of your suggestions in the HTML file: before and after mockups of each reviewed screen, with short numbered notes. The numbers match the findings in the written review.
 
 Every numbered change must carry a source tag, so the builder can see where each suggestion comes from:
 
@@ -148,22 +148,20 @@ Rules for the visual:
 
 ### Visual style
 
-The visual shares the design of the Twibbit brief page (`twibbit-brief.html`): calm, dark, soft and a little glassy. A finished example is in `example-review.html` in this folder. Match its structure and style, and use the builder's own colour and screens.
-- **Dotted dark stage.** A near black canvas (`#0a0a0a`) with a faint grid of small dots, about 32px apart, and a large rounded stage on top. Generous empty space. Do not fill every gap.
-- **A big quiet headline.** The app name in a very large, light serif headline, tightly spaced, centred, with a small grey label above it and one short grey sentence below, no more than three lines. Under that, a few neutral pills for platform, wallet type and audience. Put the Guide version in the footer only.
-- **Floating glass pill navigation.** A rounded pill bar with a small icon in the accent tint beside each label, built with hidden radio inputs and `:checked` sibling selectors, no script. It stays at the top while scrolling (`position: sticky`) and has a glass look: translucent fill, background blur, a thin light edge, a soft shadow. The active tab is a raised, lighter segment. Add the small grey line "Tap a screen" under it. The first tab is selected when the page opens.
-- **Floating glass button.** At the bottom of each tab, a glass pill button that moves to the next tab ("Next: Receive"), and on the last tab goes back to the first. It sticks to the bottom of the screen while scrolling.
-- **Cards in one colour.** Cards are `#161618` with about 20px rounded corners and generous padding. Cards in the same row are the same size.
-- **Copy hierarchy inside a card.** A small rounded icon beside a bold title, then a grey explanation in regular weight, then the main content in white, then short list lines each with a small icon. Use a serif for headings and big numbers, a monospace for values like codes, and sans for the rest.
-- **Selected state.** The most important card (for example "The one thing to know") has an outline and glow in the accent colour and a slightly lighter fill. Only one card per tab gets it.
-- **One accent only.** Read `Primary colour` from `TWIBBIT.md` and use it as the single accent: icon tints, the glow and the selected outline. If it is missing, ask the builder or use `#6f63f5`. Everything else is black, white and greys.
-- **Neutral pills.** Short facts and sources are pills in off-white (`#eeeee8` with dark text) or dark grey (`#2c2c30` with light text), never a new colour. See the source tags above.
-- **Before and after phones.** Each phone sits in its own card in a realistic frame (see the rules above), using the builder's real colours. The Before and After labels above the phones are in the serif font, about 20px, pure white, centred.
-- **The closest Guide screens.** Under the Before and After row, add a row headed "The closest screens in the Bitcoin Design Guide" with up to two cards. Each card has a serif label, the Guide image in a phone-shaped frame, one short line on why it fits, up to three short takeaways with check icons, a Guide link pill, and the credit line "Image: Bitcoin Design Guide, Bitcoin Design Community, bitcoin.design/guide." Use only images listed in the "Guide screens" reference section. Download each image once and embed it in the page as a base64 `data:` image, so the file stays self contained. Say plainly when the Guide screen is not an exact match, for example when it shows a swap fee and not a channel fee. If no listed image fits the screen, skip the row and say so in one line.
-- **One idea per row.** List the changes under the phones. Each row has a small grey numbered circle, a bold white title, one or two lines of grey explanation, the suggested words in the serif font, and its source pills. Separate rows with thin hairlines, not boxes.
-- **Thin lines, no clutter.** Hairline borders and subtle dividers. No loud fills and no decoration that does not carry meaning. No textures.
-- **Smooth motion.** When the tab changes, use a short fade, never a jump. The page must work with no scripts at all. Never hide content in the base style (no opacity 0 or visibility hidden that an animation has to undo), so the screens are still visible if animation is off or does not run.
-- **Works on a phone.** Cards stack to one column on a narrow screen, and the page never scrolls sideways.
+The review uses the same design as the Twibbit brief (`twibbit-brief.html`): one thing per screen, calm and neutral.
+- **Neutral page.** Near black (`#0a0a0a`), white and greys. The only colour is inside the phone mockups, which use the builder's real colours.
+- **Progress.** Short bars at the top centre, with a small label such as "Receive · 1 of 2".
+- **One headline.** A large serif headline, centred, with one grey line under it.
+- **One focus.** A phone, a short list or one card. Plenty of space.
+- **One next button.** A single off-white pill under the focus, in the same place on every screen. A quiet Back button at the top left.
+- **Current screen.** The phone with up to three notes beside it, arriving one by one. Tapping a note outlines that spot on the phone with a matching number. If there are more changes, group them or add a screen.
+- **The fix.** The same phone with a Today and Fixed switch. Under it, the numbered changes with the suggested words and source pills, then the Checks table.
+- **Cards and pills.** Cards are `#161618` with about 18px rounded corners. A selected one has a white outline. Source pills stay neutral, as above.
+- **Guide screens.** After the fix, a screen headed "The closest screens in the Bitcoin Design Guide" with up to two cards: the image in a phone frame, one line on why it fits, up to three short takeaways, a Guide link pill and the credit line "Image: Bitcoin Design Guide, Bitcoin Design Community, bitcoin.design/guide." Use only images listed in the "Guide screens" reference section. Download each once and embed it as a base64 `data:` image. Say plainly when it is not an exact match. If none fits, skip the screen and say so in one line.
+- **Full review** comes last, on its own screen, so it does not crowd the fix.
+- **Script.** A small inline script may move between screens. No external requests. Write the page so every screen is reachable by keyboard.
+- **Motion.** A short rise when a screen appears, switched off for people who prefer reduced motion.
+- **Works on a phone.** Everything stacks to one column and the page never scrolls sideways.
 
 
 ## Viewing the review
