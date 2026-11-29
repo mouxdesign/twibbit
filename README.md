@@ -6,6 +6,22 @@ An open-source UX agent for bitcoin builders, built in public. You hand it to th
 
 **Website and waitlist:** [twibbit.xyz](https://twibbit.xyz) · **Research report on the site:** [twibbit.xyz/research.html](https://twibbit.xyz/research.html)
 
+## Start in three steps
+
+**1. Install.** Run this in your project folder. You need [Node.js](https://nodejs.org). The command uses the open [skills](https://github.com/vercel-labs/skills) installer. This example installs for Claude Code.
+
+```bash
+npx skills add mouxdesign/twibbit --skill '*' --agent claude-code
+```
+
+**2. Start.** Open your AI agent in the same folder and type:
+
+```text
+Start Twibbit
+```
+
+**3. Check your brief.** Answer the questions. Twibbit makes a page, `twibbit-brief.html`. Open it and say what is wrong.
+
 ## The research behind it
 
 *We asked 10 bitcoin builders how they really build.* This is the Bitcoin Design Guide UXR Research Report, a transparent overview of every interview, with no assumptions and just real stories. Research by Mogashni, for the Bitcoin Design Community, supported by Spiral.

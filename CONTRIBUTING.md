@@ -5,7 +5,7 @@ Twibbit is an open-source UX agent for bitcoin builders, built in public. Contri
 ## Ways to contribute
 
 - **Improve a skill.** Open a pull request on a file in `skills/`.
-- **Propose a new skill.** Open an issue describing what it would check and why builders need it. Use `skills/_template/SKILL.md` as a starting point.
+- **Propose a new skill.** Open an issue describing what it would check and why builders need it. Use `skills/_template/SKILL.template.md` as a starting point.
 - **Report a wrong or missing recommendation.** Open an issue. Say what the agent suggested, what is wrong, and what it should say instead.
 - **Correct the report.** The `report/` folder is a record of real interviews, so only corrections to errors are accepted there.
 
