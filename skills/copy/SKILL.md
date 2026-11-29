@@ -58,11 +58,11 @@ Read as someone who learned English as a second language.
 
 ## Output
 
-Write `copy-review-[app-name].html` in the project root. One self-contained file, no scripts and no external requests. Match the design of `twibbit-brief.html` and use `Primary colour` from `TWIBBIT.md` as the only accent.
+Write `copy-review-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
-Tabs:
+Screens, in order:
 1. **Summary.** The most important fix, the top three, and what is working well.
-2. **One tab per screen.** For each finding: the exact current words, the suggested words, one or two sentences why, and the source.
+2. **One screen per wallet screen.** For each finding: the exact current words, the suggested words, one or two sentences why, and the source.
 3. **All changes.** A table: Screen, Now, Suggested, Source.
 
 Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.

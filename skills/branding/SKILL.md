@@ -1,0 +1,70 @@
+---
+name: branding
+description: Use when a builder asks to rebrand, explore design directions or shape the look of their bitcoin or Lightning wallet, or says "Use the branding skill". Optional. Shows three brand directions on the builder's own screen in a clickable reveal. Changes nothing unless the builder chooses.
+---
+
+# Branding
+
+Show the builder their wallet three new ways. Rebranding is optional. Never change their brand unless they choose a direction and say so.
+
+## Voice
+
+Short and direct. Plain words. No filler, no jokes, no emoji. Screen copy inside a direction may have its own voice.
+
+## Before you start
+
+1. Read `TWIBBIT.md` in the project root if it exists. Do not ask what it already answers.
+2. Ask for one screenshot of the screen to rebrand, if you do not have one.
+3. Ask in one message: what must stay (name, logo, colour), and any brand they admire. Wait.
+
+## Design three directions
+
+Make them far apart. Three colour swaps are not enough. Each has:
+- a short name and one idea
+- a palette, a type style, a logo or symbol treatment and imagery
+- the builder's screen, with the same fields and the same facts, in this brand
+- screen copy in its voice
+
+Rules:
+- Keep what the builder said must stay.
+- Avoid the generic look: purple gradients, a default font everywhere, cards inside cards, icon tiles above every heading.
+- Draw imagery as inline SVG. Do not copy another wallet's brand, artwork or wording.
+- Use fonts already on common computers, with a fallback. No external fonts or images.
+- Text must reach 4.5:1 contrast, or 3:1 for large text. Calculate it. Fix what fails.
+- Do not invent facts about the wallet. Use "[X]" for unknown times and fees. Never promise safety.
+- A headline must still tell the person which screen they are on.
+
+## Build the reveal
+
+Copy `reveal-template.html` to `brand-reveal-[app-name].html` in the project root and replace only the JSON in the `data` block.
+
+| Field | What to write |
+|---|---|
+| `name` | Wallet name |
+| `today` | The current screen: `title`, `sub`, `note`, `fields` as [label, value], `button`, `theme`, and `notes`: up to three honest observations you can see in the screenshot |
+| `questions` | Two gut choices, each with two `options` (`label`, `bg`, `color`) |
+| `directions` | Exactly three: `name`, `idea`, `picks` (the option labels that point to it), the screen fields, `type`, `voice`, `theme` and `art` |
+| `theme` | `bg`, `text`, `muted`, `accent`, `onAccent` as hex colours, and `font` |
+| `art` | One inline `<svg>` with `viewBox` and `preserveAspectRatio="xMaxYMin slice"`. Keep it to the right so text stays clear. No scripts, links or outside references |
+
+Escape every `<` in the JSON as `<`. If your tool can open the page in a browser, click through it and check that no text overlaps the artwork. If it cannot, say it was not checked.
+
+Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+
+Then say: "Click through it. When one feels like you, copy the line at the end into the chat. Or keep your brand."
+
+## After the choice
+
+Only when the builder says "I choose [name]":
+1. Write `DESIGN.md` with the colours, type, symbol, voice and rules for use. If it exists, show the changes and ask before overwriting.
+2. Add a `## Brand` heading to `TWIBBIT.md` with the direction name and update `Primary colour`.
+3. Do not edit the app's code unless the builder asks.
+
+If they keep their brand, record "Brand: kept" under `## Brand` and stop.
+
+Finish with: "Next: check a screen in this brand. Type: Begin UX review."
+
+## Sources
+
+- The reveal and its steps come from Twibbit's own brand mockups.
+- Contrast limits: WCAG AA.

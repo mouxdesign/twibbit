@@ -77,7 +77,7 @@ End with a table: Job number, Job statement (short), Evidence from, Priority.
 
 ## Output
 
-Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file, no scripts and no external requests. Match the design of `twibbit-brief.html` and use `Primary colour` from `TWIBBIT.md` as the only accent. Tabs: Core finding, Jobs, Requirements, Interviews.
+Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
 Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
@@ -88,5 +88,5 @@ Finish with: "Next: test these jobs with real people, or review a screen against
 ## Sources
 
 - The forces, job statement format, extraction steps and requirements come from the Vibe Design skill's jobs to be done stages.
-- Twibbit's research: [report chapter 9](../../report/09-jobs-to-be-done-tiers-1-to-3.md).
-- Product vision: [PRODUCT_VISION.md](../../PRODUCT_VISION.md).
+- Twibbit's research: [report chapter 9](https://github.com/mouxdesign/twibbit/blob/main/report/09-jobs-to-be-done-tiers-1-to-3.md).
+- Product vision: [PRODUCT_VISION.md](https://github.com/mouxdesign/twibbit/blob/main/PRODUCT_VISION.md).
