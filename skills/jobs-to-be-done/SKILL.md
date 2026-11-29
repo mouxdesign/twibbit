@@ -77,7 +77,7 @@ End with a table: Job number, Job statement (short), Evidence from, Priority.
 
 ## Output
 
-Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
+Write `jobs-to-be-done-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of the Twibbit brief, whose template is [`../interview/brief-template.html`](../interview/brief-template.html), also when no `twibbit-brief.html` exists yet: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
 Screens, in order:
 1. **Core finding.**

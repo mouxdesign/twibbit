@@ -148,7 +148,7 @@ Rules for the visual:
 
 ### Visual style
 
-The review uses the same design as the Twibbit brief (`twibbit-brief.html`): one thing per screen, calm and neutral.
+The review uses the same design as the Twibbit brief (template: [`../interview/brief-template.html`](../interview/brief-template.html)): one thing per screen, calm and neutral.
 - **Neutral page.** Near black (`#0a0a0a`), white and greys. The only colour is inside the phone mockups, which use the builder's real colours.
 - **Progress.** Short bars at the top centre, with a small label such as "Receive · 1 of 2".
 - **One headline.** A large serif headline, centred, with one grey line under it.

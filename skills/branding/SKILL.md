@@ -31,7 +31,7 @@ Rules:
 - Avoid the generic look: purple gradients, a default font everywhere, cards inside cards, icon tiles above every heading.
 - Draw imagery as inline SVG. Do not copy another wallet's brand, artwork or wording.
 - Use fonts already on common computers, with a fallback. No external fonts or images.
-- Text must reach 4.5:1 contrast, or 3:1 for large text. Calculate it. Fix what fails.
+- In the three new directions, text must reach 4.5:1 contrast, or 3:1 for large text. Calculate it. Fix what fails. Show `today` as it really is, even where it fails, and name the failure in its notes.
 - Do not invent facts about the wallet. Use "[X]" for unknown times and fees. Never promise safety.
 - A headline must still tell the person which screen they are on.
 
@@ -50,7 +50,7 @@ Copy `reveal-template.html` to `brand-reveal-[app-name].html` in the project roo
 | `theme` | `bg`, `text`, `muted`, `accent`, `onAccent` as hex colours (`bg` may be a CSS gradient), `font`, optional `label` for field names when the accent is hard to read as text, and optional `button` and `buttonText` when the button is not in the accent colour, so `today` matches the real screen |
 | `art` | One inline `<svg>` with `viewBox` and `preserveAspectRatio="xMaxYMin slice"`. Keep it to the right so text stays clear. No scripts, links or outside references |
 
-Escape every `<` in the JSON as `<`. If your tool can open the page in a browser, click through it and check that no text overlaps the artwork. If it cannot, say it was not checked.
+Write every `<` in the JSON as the six characters `\u003c`. If your tool can open the page in a browser, click through it and check that no text overlaps the artwork. If it cannot, say it was not checked.
 
 Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 

@@ -58,7 +58,7 @@ Read as someone who learned English as a second language.
 
 ## Output
 
-Write `copy-review-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of `twibbit-brief.html`: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
+Write `copy-review-[app-name].html` in the project root. One self-contained file with no external requests. Match the design of the Twibbit brief, whose template is [`../interview/brief-template.html`](../interview/brief-template.html), also when no `twibbit-brief.html` exists yet: a neutral page, one thing per screen, progress bars, a large serif headline and one next button. A small inline script may move between screens. Use the builder's colours only inside wallet mockups.
 
 Screens, in order:
 1. **Summary.** The most important fix, the top three, and what is working well.
@@ -73,9 +73,9 @@ Screens, in order:
 
 Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
-Then add the agreed wording choices to `TWIBBIT.md` under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
+Then stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add only the agreed wording to `TWIBBIT.md` under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
 
-Finish with: "Want me to review the whole screen next, or check more copy?"
+When you share the page, finish with: "Pick the words you want, then paste the line into the chat." After you save their choices, ask: "Want me to review the whole screen next, or check more copy?"
 
 ## Sources
 

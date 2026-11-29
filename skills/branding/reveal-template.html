@@ -3,7 +3,7 @@
 Twibbit brand reveal. The branding skill replaces the sample JSON in the
 <script id="data"> block and saves the page as brand-reveal-[app-name].html.
 Change nothing else. One file, no external requests. Inside the JSON write
-every "<" as <. The fields are explained in SKILL.md.
+every "<" as the six characters \u003c. The fields are explained in SKILL.md.
 -->
 <html lang="en">
 <head>
@@ -27,6 +27,7 @@ h1{font:400 clamp(32px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georg
 .l-cards .note,.l-cards .field{background:rgba(127,127,135,.2);border:0!important;border-radius:18px}.l-cards .field{padding:13px 14px;margin-bottom:7px}.l-cards .note{padding:16px}
 .l-glass .note,.l-glass .field{background:rgba(255,255,255,.72);border:1px solid #fff!important;border-radius:20px;box-shadow:0 8px 22px rgba(40,30,70,.1)}.l-glass .field{padding:13px 14px;margin-bottom:7px}
 .l-bold .hero{border-radius:0 0 34px 34px;min-height:0!important;padding:44px 20px 22px}.l-bold .hero h2{font-size:50px;font-weight:900;letter-spacing:-.03em;line-height:.95;max-width:100%}.l-bold .note{border-width:2px!important;margin-top:14px}.l-bold .act{border-radius:16px;font-size:17px}
+.light{color:#141418}.light .sub{color:#3f3f47!important}.light .back{color:#26262c}.light .dots i{background:rgba(0,0,0,.18)}.light .dots i.on{background:#141418}.light main>.acts button,.light .acts button{background:#141418;color:#fff}.light .choose{color:#141418}
 .chips{max-width:280px;text-align:left}.chips p{background:#161618;border-radius:16px;padding:14px 16px;margin:0 0 10px;animation:rise .6s both}.chips p:nth-child(2){animation-delay:.5s}.chips p:nth-child(3){animation-delay:1s}
 .tile{width:230px;height:230px;border-radius:28px;font-size:30px;padding:18px;border:1px solid rgba(255,255,255,.25)}
 .choose{background:none;color:#fff;border-radius:30px;padding:8px}.choose:hover{background:rgba(255,255,255,.08)}.choose .phone{zoom:.62}
@@ -65,7 +66,9 @@ function render(){let h="",bg="#0a0a0a";const O=order(),q=D.questions.length,fir
  else if(step==compare)h=`<h1>Which one is you?</h1><p class="sub">Tap a screen to choose it.</p><div class="row">${O.map((d,i)=>`<button class="choose" data-choose="${i}" aria-label="Choose ${esc(d.name)}">${phone(d)}<b>${esc(d.name)}</b></button>`).join("")}</div><div class="acts">${btn("Keep my brand","keep",1)}</div>`;
  else if(chosen){const d=chosen;h=`<h1>Meet your new ${esc(D.name)}</h1><p class="sub">${esc(d.name)}. Before and after.</p><div class="row">${phone(D.today)}${phone(d)}<div class="info"><h3>${esc(d.name)}</h3><p>${esc(d.idea)}</p><div class="sw">${["accent","bg","text"].map(k=>`<span style="background:${css(d.theme[k])}"></span>`).join("")}</div><p>${esc(d.type)}</p><p><b>${esc(d.voice)}</b></p></div></div><div class="say">I choose ${esc(d.name)}</div><p class="sub">Copy this into the chat to keep it.</p><div class="acts">${btn("See the others","compare",1)}${btn("Start again","restart",1)}</div>`}
  else h=`<h1>Your brand stays</h1><p class="sub">Nothing changes.</p><div class="say">Keep my brand</div><div class="acts">${btn("See the designs again","compare",1)}</div>`;
- document.body.style.background=bg;app.innerHTML=(step?`<button class="back" data-a="back">← Back</button>`:"")+`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dot?"on":""}"></i>`).join("")}</div>`+h;
+ document.body.style.background=bg;
+ const hex=(String(bg).match(/#[0-9a-f]{6}/gi)||[]).pop(),lum=hex?[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0):0;
+ document.body.classList.toggle("light",lum>.6);app.innerHTML=(step?`<button class="back" data-a="back">← Back</button>`:"")+`<div class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<=dot?"on":""}"></i>`).join("")}</div>`+h;
  [...app.children].forEach(c=>{if(!c.classList.contains("back")&&!c.classList.contains("dots"))c.classList.add("rise")});scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,compare=D.questions.length+4;
  if(d.pick!==undefined){picks[step-1]=d.pick;step++}
