@@ -155,12 +155,24 @@ Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].htm
 | `guide` | `text`: what a Guide page listed in this skill says about this same point, paraphrased in one or two sentences. `link`: its `label` and `url`. If no listed page covers it, leave `guide` out. Never invent it |
 | `today`, `fixed` | `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`) and `blocks`, each with `id`, `type` (`field` with `label` and `value`, `note` or `hint` with `text`, `button` with `text`). Use the builder's real colours, or the chosen brand in `DESIGN.md` for `fixed` |
 | `footer` | The sketch line, Guide credit and Guide version |
-| top level `guide`, `guideNote` | Up to two Guide images as base64 `data:` URIs with `alt`, `why`, `points` and `link`. If none fits, leave `guide` empty and say so in `guideNote` |
+| top level `guide`, `guideNote` | Leave `guide` as `[]`. The script in "Add the Guide screens" fills it. `guideNote` is one line on why the screens match, or says that none does |
+
+### Add the Guide screens
+
+This skill folder holds screens from the Bitcoin Design Guide in `guide-screens/`. Do this after you write the page.
+
+1. Pick the flows that match the builder's screens: `onboarding`, `receive`, `send`, `fees`, `backup`, `amounts`.
+2. List them: `python3 <skill folder>/add-guide-screens.py --list receive fees`
+3. Choose up to four screens closest to what the builder uploaded and to your changes. Open each image if your tool can, and describe only what you can see or what its caption says. A caption starting with ❌ shows what to avoid. Say so.
+4. Write them to `picks.json` as `[{"file": "...", "why": "short heading", "points": ["one or two short points"]}]`.
+5. Run `python3 <skill folder>/add-guide-screens.py ux-review-[app-name].html picks.json`, then delete `picks.json`.
+
+If no screen fits, add none and say so in `guideNote`. If you cannot run the script, leave `guide` empty and link the Guide page in `guideNote`. Never type image data yourself. A screen is an example, not a source for claims its page does not make. These screens do not change which pages you may cite.
 
 ## Viewing the review
 
-After you write or update `ux-review-[app-name].html`, open it beside the conversation.
-- If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything. Opening the file needs no server.
+After you write or update `ux-review-[app-name].html`, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open."
+- If they ask you to open it, use your tool's own way of showing a local HTML file. Do not install anything. Opening the file needs no server.
 - Always give the clickable file link too.
 - Some previews show a still page that does not run scripts. Write a plain message inside the page that shows in that case, "If the buttons do not appear, open this file in your browser.", and say the same in the chat.
 - If your tool cannot show it, or you are not sure it worked, do not say it is open. Suggest the option that fits where they work.
@@ -291,9 +303,9 @@ Principles most relevant: 4 Jargon, 6 Extreme user range, 7 Visible state.
 - Applies to: balances, amount fields, fee lines, any screen with sats, BTC or fiat values.
 
 
-## Reference section "Guide screens": images you may embed
+## Reference section "Guide screens": notes on common screens
 
-Guide version: Bitcoin Design Guide commit `e6d682e` (2026-11-17). Credit: Bitcoin Design Community. Add an image only if your tool can download it and turn it into a base64 `data:` URI for the top level `guide` field. If it cannot, leave `guide` empty and give the page link in `guideNote`. Images marked "viewed" were opened and checked. For the others, only the Guide's own caption was read, so say less about what they show.
+Guide version: Bitcoin Design Guide commit `e6d682e` (2026-11-17). Credit: Bitcoin Design Community. Add images only with the script in "Add the Guide screens". Images marked "viewed" were opened and checked. For the others, only the Guide's own caption was read, so say less about what they show.
 
 ### Receive and request flow
 - **Setup fee, receiver with no channel** (viewed). `https://bitcoin.design/assets/images/guide/daily-spending-wallet/requesting/SetupFee@2x.png`. Page: https://bitcoin.design/guide/daily-spending-wallet/requesting/ . Shows an "Add payment details" form: an amount with a sats and fiat switch, a plain sentence about the setup fee, and optional Sender, Your name, Note and Tags fields with grey hints. Best match for a receive screen that mentions opening a channel. Backs findings about fee wording, amount units and the Payer or Message fields.

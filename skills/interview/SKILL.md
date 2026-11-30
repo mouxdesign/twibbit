@@ -89,22 +89,21 @@ After saving `TWIBBIT.md`, write `twibbit-brief.html` next to it from [`brief-te
 
 **Make Home too.** Copy [`home-template.html`](home-template.html) to `twibbit-home.html` next to the brief and replace only the JSON in its `data` block, as the comment at the top explains. The priority skill gets `recommended`, branding gets `optional` unless it is the priority, the others get `new`, and a skill that is not installed gets `soon`. Update Home when corrections change the order. The Home button on every Twibbit page opens this file.
 
-**Open the page beside the conversation.** Do this every time you write or update `twibbit-brief.html`, before you send a message about it.
-- If your tool can show a local HTML file in a side panel or preview pane, open it there. This includes the Claude desktop app and any other tool that offers it. Use the tool's own preview or file-sending feature. Do not install anything and do not start a server for this.
-- Some previews show a still page that does not run scripts. Add this line after the message below: "If the buttons do not appear, open the file in your browser."
-- If your tool cannot, or you are not sure it worked, do not say the page is open. Give the clickable file link and, after the message below, one line: "Open it in a side panel if your tool has one, or double click it to open it in your browser."
+**Ask before opening the page.** Twibbit works best in the builder's browser. Send this message, with real links to both files. Keep the wording and the order. Fill in nothing else.
 
-Then send this message, with real links to both files. Keep the wording and the order. Fill in nothing else.
+> Thanks. Your brief is ready.
+>
+> Twibbit works best in your browser. Shall I open it? Keep the tab open: your brief, Home and every review appear there.
+>
+> Say "open it", or double click `twibbit-brief.html`.
+>
+> `TWIBBIT.md` is the same information as plain text. Every Twibbit skill reads it first.
+>
+> Check each answer and tell me what's wrong, and I'll update both files. When everything is right, say so. Then we move on to your next steps.
 
-> Thanks. That's everything I need.
->
-> Here's a summary of your interview:
-> - `twibbit-brief.html` opens a page with your answers.
-> - `TWIBBIT.md` is the same information as plain text. Every Twibbit skill reads it first.
->
-> Open the page and check each answer. Tell me what's wrong, and I'll update both files.
->
-> When everything is right, say so. Then we move on to your next steps.
+- When they say "open it", open `twibbit-brief.html` in their browser if your tool can. If it cannot, give the file link and say how to open it.
+- Say a page is open only if you opened it.
+- After later changes, say: "Refresh your Twibbit tab." Do not start a server for this.
 
 Wait for the builder to say it is right. Do not route until they do. If they correct something, update both files and reply in one short line, for example: "Got it. I changed \"Branding\" to \"Yes\". Both files are updated. Check the page again, or tell me if it's right." Repeat until they confirm.
 
