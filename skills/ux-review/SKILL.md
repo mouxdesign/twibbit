@@ -171,7 +171,7 @@ If no screen fits, add none and say so in `guideNote`. If you cannot run the scr
 
 ## Viewing the review
 
-After you write or update `ux-review-[app-name].html`, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open."
+After you write or update `ux-review-[app-name].html`, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open. No tab open? Double click `twibbit-home.html`."
 - If they ask you to open it, use your tool's own way of showing a local HTML file. Do not install anything. Opening the file needs no server.
 - Always give the clickable file link too.
 - Some previews show a still page that does not run scripts. Write a plain message inside the page that shows in that case, "If the buttons do not appear, open this file in your browser.", and say the same in the chat.

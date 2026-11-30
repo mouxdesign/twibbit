@@ -89,13 +89,15 @@ After saving `TWIBBIT.md`, write `twibbit-brief.html` next to it from [`brief-te
 
 **Make Home too.** Copy [`home-template.html`](home-template.html) to `twibbit-home.html` next to the brief and replace only the JSON in its `data` block, as the comment at the top explains. The priority skill gets `recommended`, branding gets `optional` unless it is the priority, the others get `new`, and a skill that is not installed gets `soon`. Update Home when corrections change the order. The Home button on every Twibbit page opens this file.
 
-**Ask before opening the page.** Twibbit works best in the builder's browser. Send this message, with real links to both files. Keep the wording and the order. Fill in nothing else.
+**Ask before opening the page.** Twibbit works best in the builder's browser. Send this message, with real links to the three files. Keep the wording and the order. Fill in nothing else.
 
 > Thanks. Your brief is ready.
 >
 > Twibbit works best in your browser. Shall I open it? Keep the tab open: your brief, Home and every review appear there.
 >
 > Say "open it", or double click `twibbit-brief.html`.
+>
+> `twibbit-home.html` is Home, where you pick what to do next.
 >
 > `TWIBBIT.md` is the same information as plain text. Every Twibbit skill reads it first.
 >

@@ -77,7 +77,7 @@ Copy [`copy-template.html`](copy-template.html) to `copy-review-[app-name].html`
 
 If you only have text and no screenshot, leave `screens` empty and say why in the finding.
 
-Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Say: "Refresh your Twibbit tab, then tap Home → Copy → Open." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Say: "Refresh your Twibbit tab, then tap Home → Copy → Open. No tab open? Double click `twibbit-home.html`." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
 Then update Home, stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add the chosen wording to `TWIBBIT.md`, marking anything unconfirmed as described in "Carry decisions forward", under a `## Copy` heading, such as the names to use for key things. This also applies if they say to use all suggestions. A line with a [bracket] or a `pending` question is not agreed wording: mark it "(pending)" and list its question under `## To confirm`. Do not overwrite other answers.
 

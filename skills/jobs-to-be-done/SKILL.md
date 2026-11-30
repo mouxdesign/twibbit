@@ -99,7 +99,7 @@ Copy [`jobs-template.html`](jobs-template.html) to `jobs-to-be-done-[app-name].h
 
 Mockups are proposals. Put every fact you do not know in [brackets]. A job with no screen stays in the requirements list. Never invent how the wallet works.
 
-Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Say: "Refresh your Twibbit tab, then tap Home → Jobs to be done → Open." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Say: "Refresh your Twibbit tab, then tap Home → Jobs to be done → Open. No tab open? Double click `twibbit-home.html`." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
 Then add to `TWIBBIT.md`, under a `## Jobs to be done` heading: whether the interviews were real or simulated, the core finding, and the Critical jobs. Do not overwrite other answers. If the builder's answers change who the audience is, ask before updating `Audience`.
 

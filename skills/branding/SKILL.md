@@ -60,7 +60,7 @@ Copy `reveal-template.html` to `brand-reveal-[app-name].html` in the project roo
 
 Write every `<` in the JSON as the six characters `\u003c`. If your tool can open the page in a browser, click through it and check that no text overlaps the artwork. If it cannot, say it was not checked.
 
-Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Say: "Refresh your Twibbit tab, then tap Home → Branding → Open." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Write a plain message inside the page that shows if the script does not run: "If the buttons do not appear, open this file in your browser." Some previews show a still page. Say: "Refresh your Twibbit tab, then tap Home → Branding → Open. No tab open? Double click `twibbit-home.html`." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
 Then say: "Click through it. When one feels like you, copy the line at the end into the chat. Or keep your brand."
 
