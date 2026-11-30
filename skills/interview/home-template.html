@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!--
+Twibbit Home. Saved as twibbit-home.html next to the other pages. Replace only the sample JSON
+in the <script id="data"> block. One file, no external requests. Inside the JSON write every "<"
+as the six characters \u003c.
+wallet: the wallet name. brief: the brief file name. confirm: open questions from "## To confirm".
+tiles: always these four. status: recommended, new, optional, open (page ready, builder still has to
+choose), confirm (facts are open, not counted as done), done or soon (skill not installed). page: the file the skill wrote, or empty.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twibbit home</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;justify-content:center;background:#0a0a0a;color:#fff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:100%;max-width:920px;padding:72px 18px 56px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+button{font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;border:0;border-radius:999px;padding:14px 30px;background:#eeeee8;color:#111;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.back{position:fixed;top:14px;left:16px;background:none;color:#a3a3aa;padding:8px 12px;font-size:14px}
+.dots{display:flex;gap:6px;margin-bottom:8px}.dots i{width:34px;height:4px;border-radius:2px;background:#333;overflow:hidden}.dots b{display:block;height:100%;background:#eeeee8}
+.where{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8a8a92;margin-bottom:14px}
+h1{font:400 clamp(34px,6vw,54px)/1.1 "Iowan Old Style","Palatino Linotype",Georgia,serif;margin:0 0 8px}.sub{color:#a3a3aa;margin:0 0 28px;font-size:16px}.foot{margin-top:30px}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.list{width:100%;max-width:520px;text-align:left}.ans{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:#161618;color:#fff;border:1.5px solid transparent;border-radius:18px;padding:16px 20px;margin-bottom:10px;text-align:left}.ans small{display:block;color:#8a8a92;font-weight:500;font-size:13px}.ans em{font-style:normal;font-size:12px;color:#8a8a92;white-space:nowrap}.ans.flag{border-color:#eeeee8}.ans.flag em{color:#fff}
+.card{width:100%;max-width:460px;background:#161618;border:1.5px solid #eeeee8;border-radius:28px;overflow:hidden}.pick{display:grid;gap:6px;justify-items:center;width:100%;background:none;color:#fff;border-radius:0;padding:28px}.pick strong{font-size:26px}.pick span{color:#a3a3aa;font-weight:500}.pick .badge{font-size:12px;font-weight:600;color:#111;background:#eeeee8;border-radius:999px;padding:3px 12px;margin-bottom:6px}
+.say{margin:0 18px 18px;background:#000;border:1px dashed #555;border-radius:16px;padding:16px;display:grid;gap:10px;justify-items:center}.say small{color:#8a8a92;font-size:12px}.say code{font:18px ui-monospace,Menlo,monospace;user-select:all;overflow-wrap:anywhere}
+.or{color:#8a8a92;font-size:13px;margin:22px 0 0}.tiles{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;justify-content:center}.tile{width:148px;min-height:96px;border-radius:20px;background:#161618;color:#fff;font-size:15px;padding:10px;border:1.5px solid transparent}.tile small{display:block;color:#8a8a92;font-weight:500;margin-top:4px}.tile[aria-expanded=true]{border-color:#eeeee8}.extra{margin-top:14px;width:100%;max-width:460px}.extra .say{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+h1:focus{outline:none}
+.tiles4{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:620px}.t4{display:grid;gap:8px;justify-items:center;align-content:center;min-height:170px;border-radius:28px;background:#161618;color:#fff;border:1.5px solid transparent;padding:22px}.t4:hover{border-color:#666}.t4 strong{font-size:22px}.t4 span{color:#a3a3aa;font-weight:500;font-size:14px}.t4 em{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:3px 12px;background:#2c2c30;color:#e8e8ec}.t4 em.light{background:#eeeee8;color:#111}.t4 em.ask{background:none;border:1px dashed #8a8a92}.t4.on{border-color:#eeeee8}
+.panel{width:100%;max-width:620px;margin-top:14px;background:#161618;border-radius:24px;padding:20px}.panel .say{margin:0}.panel .say+.say,.panel .acts+.say{margin-top:16px}.panel p{color:#a3a3aa;margin:0 0 14px}.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.go{display:inline-block;background:#eeeee8;color:#111;border-radius:999px;padding:14px 30px;font-weight:600;text-decoration:none}.quiet{background:#2c2c30;color:#fff}.confirm{width:100%;max-width:620px;margin-top:22px;text-align:left}.confirm summary{cursor:pointer;color:#c9c9d0}.confirm li{margin:8px 0;color:#a3a3aa}.small{margin-top:18px;color:#a3a3aa;font-size:14px}@media (max-width:520px){.tiles4{grid-template-columns:1fr}}</style>
+<style>
+body{background:#0a0a0a}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 22% 14%,rgba(255,255,255,.09),transparent 36%),radial-gradient(circle at 96% 94%,rgba(255,255,255,.07),transparent 36%),radial-gradient(circle,rgba(255,255,255,.12) 1px,transparent 1.5px) 0 0/42px 42px}
+.top-bar{position:fixed;top:0;left:0;right:0;height:72px;z-index:7;display:flex;align-items:center;justify-content:center;gap:12px;font-weight:700;font-size:14px;letter-spacing:.24em;background:rgba(10,10,10,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.1);pointer-events:none}
+.top-bar i{width:30px;height:30px;border-radius:50%;background:#eeeee8;color:#111;display:grid;place-items:center;font-style:normal;letter-spacing:0}
+main{padding-top:104px;padding-bottom:150px}
+.back{z-index:8;top:15px;left:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;padding:10px 20px}
+.twb-home{z-index:8;top:15px;right:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.dots i{height:3px;overflow:visible}.dots b{box-shadow:0 0 12px rgba(255,255,255,.6)}.dots b[style*="width:0%"]{box-shadow:none}
+.row,.n,.both section,details,.done .say,.say{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.row,.both section,details{border-radius:24px}
+.say{border-style:dashed;border-color:rgba(255,255,255,.3)}.say code{background:#080808;border-radius:12px;padding:8px 14px}
+.n{transition:transform .18s,border-color .18s,box-shadow .18s}.n:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.4)}
+.n.sel{border-color:#eeeee8;box-shadow:0 0 26px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.12)}
+button{transition:transform .15s}button:active{transform:scale(.97)}
+.seg{background:none;gap:8px}.seg button{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.2);color:#fff}.seg button.sel{background:#eeeee8;color:#111;border-color:#eeeee8;text-decoration:underline;text-underline-offset:4px}
+.ph{box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.14)}
+.dock{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:8;display:flex;gap:8px;padding:10px;border-radius:30px;background:rgba(32,32,32,.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.dock button{width:80px;height:64px;padding:0;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);color:#fff;font-size:13px;display:grid;gap:3px;place-content:center;justify-items:center}
+.dock button[aria-current=step]{background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,.08));border-color:rgba(255,255,255,.55);box-shadow:0 0 22px rgba(255,255,255,.18)}
+.dock svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:600px){.top-bar span{display:none}.dock{gap:4px;padding:7px}.dock button{width:62px;height:58px;font-size:11px}}
+.both small{font:400 22px/1.25 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#fff;text-transform:none;letter-spacing:0;margin-bottom:14px}
+.both small{font:400 22px/1.25 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#fff;text-transform:none;letter-spacing:0;margin-bottom:14px}
+.ans,.card,.opt,.t4,.panel,.info,.chips p,.tiles .tile,.code{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ans,.t4,.opt{transition:transform .18s,border-color .18s}.ans:hover,.t4:hover,.opt:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+.ans.flag,.opt.sel,.t4.on,.card{border-color:#eeeee8}.t4.on{box-shadow:0 0 28px rgba(255,255,255,.16)}
+.back,.light .back{color:#fff!important}.dots i.on{box-shadow:0 0 12px rgba(255,255,255,.6)}.light .top-bar{color:#fff}
+.dock:empty{display:none}
+</style>
+<style>.top-bar i.lg{background:none;width:20px;height:21px;border-radius:0}.lg svg{display:block;width:100%;height:100%}</style>
+</head>
+<body>
+<main id="app"><div id="fallback"><h1>Twibbit home</h1><p class="sub">If the buttons do not appear, open this file in your browser.</p></div></main>
+<script type="application/json" id="data">
+{
+ "wallet": "Example wallet",
+ "brief": "twibbit-brief.html",
+ "tiles": [
+  {
+   "name": "UX review",
+   "what": "Fix your screens, with sources.",
+   "status": "recommended",
+   "page": "",
+   "say": "Begin UX review"
+  },
+  {
+   "name": "Copy",
+   "what": "Check the words in your wallet.",
+   "status": "new",
+   "page": "",
+   "say": "Use the copy skill"
+  },
+  {
+   "name": "Jobs to be done",
+   "what": "Find out who you build for.",
+   "status": "new",
+   "page": "",
+   "say": "Use the jobs to be done skill"
+  },
+  {
+   "name": "Branding",
+   "what": "See your wallet three new ways.",
+   "status": "optional",
+   "page": "",
+   "say": "Use the branding skill"
+  }
+ ],
+ "confirm": []
+}
+</script>
+<script>
+const D=JSON.parse(document.getElementById("data").textContent),app=document.getElementById("app");
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),file=p=>/^[A-Za-z0-9._-]+\.html$/.test(p||"")?p:"";
+const L={done:["Done","light"],confirm:["Needs confirming","ask"],open:["Waiting for you","ask"],recommended:["Recommended next","light"],new:["Not started",""],optional:["Optional",""],soon:["Coming soon",""]};
+let o=null,copied=false,again=false;
+const say=c=>`<div class="say"><small>Type this in the chat</small><code>${esc(c)}</code><button data-copy="${esc(c)}">${copied?"Copied ✓":"Copy to clipboard"}</button></div>`;
+function render(move){const T=D.tiles,done=T.filter(t=>t.status=="done").length,asks=T.filter(t=>t.status=="confirm").length,hi=["recommended","open","confirm"].map(s=>T.findIndex(t=>t.status==s)).find(i=>i>=0),k=o===null?null:T[o],pg=k?file(k.page):"";
+app.innerHTML=`<div class="dots" role="progressbar" aria-label="Skills done" aria-valuemin="0" aria-valuemax="${T.length}" aria-valuenow="${done}">${T.map((x,i)=>`<i><b style="width:${i<done?100:0}%"></b></i>`).join("")}</div><div class="where">Home · ${done} of ${T.length} done${asks?` · ${asks} ${asks==1?"skill needs":"skills need"} answers`:""}</div><h1>What next for ${esc(D.wallet)}?</h1><p class="sub">Pick any one. You can come back here.</p><div class="tiles4">${T.map((x,i)=>{const l=L[x.status]||L.new;return `<button class="t4${o===i||(o===null&&hi===i)?" on":""}" data-i="${i}" aria-expanded="${o===i}"><em class="${l[1]}">${l[0]}</em><strong>${esc(x.name)}</strong><span>${esc(x.what)}</span></button>`}).join("")}</div>${k?`<div class="panel">${k.status=="soon"||!k.say?`<p>${esc(k.name)} isn't ready yet.</p>`:pg?`<p>${k.status=="confirm"?"Some facts still need your answer.":k.status=="open"?"Open your page and make your choices.":"Your page is ready."}</p><div class="acts"><a class="go" href="${esc(pg)}">Open ${esc(k.name)}</a><button class="quiet" data-again>Run it again</button></div>${again?say(k.say):""}`:say(k.say)}</div>`:""}${(D.confirm||[]).length?`<details class="confirm"><summary>${D.confirm.length} open ${D.confirm.length==1?"question":"questions"}</summary><ul>${D.confirm.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></details>`:""}${file(D.brief)?`<a class="small" href="${esc(file(D.brief))}">See your brief</a>`:""}`;
+if(move)[...app.children].forEach(c=>c.classList.add("rise"))}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;if(d.i!==undefined){o=+d.i;again=false;copied=false;render();app.querySelector(`[data-i="${o}"]`).focus({preventScroll:true})}else if("again" in d){again=true;render()}else if(d.copy!==undefined){const a=document.createElement("textarea");a.value=d.copy;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(ok){copied=true;render()}else b.textContent="Select the words and copy"}});render(true);
+</script>
+<div class="top-bar" aria-hidden="true"><i class="lg"><svg viewBox="105 105 390 420" aria-hidden="true"><defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#bdbdbd"/></linearGradient><radialGradient id="fc" cx=".5" cy=".4" r=".75"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#d6d6d6"/></radialGradient></defs><path transform="translate(118 112)" d="M20 0h30v20h20v34H50v22H20V54H0V20h20z" fill="url(#sh)" stroke="url(#sh)" stroke-width="12" stroke-linejoin="round"/><path transform="translate(412 112)" d="M20 0h30v20h20v34H50v22H20V54H0V20h20z" fill="url(#sh)" stroke="url(#sh)" stroke-width="12" stroke-linejoin="round"/><rect x="128" y="168" width="344" height="342" rx="118" fill="url(#sh)"/><g fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2"><rect x="142" y="182" width="316" height="314" rx="106"/><path d="M200 172v30M250 168v28M300 168v28M350 168v28M400 172v30M200 476v30M250 482v28M300 482v28M350 482v28M400 476v30M130 240h30M128 290h28M128 340h28M128 390h28M130 440h30M440 240h30M444 290h28M444 340h28M444 390h28M440 440h30"/></g><rect x="163" y="203" width="274" height="272" rx="90" fill="url(#fc)" stroke="#111" stroke-width="9"/><circle cx="236" cy="326" r="38" fill="#111"/><circle cx="224" cy="312" r="12" fill="#fff"/><circle cx="250" cy="342" r="5" fill="#fff"/><path d="M335 335q31-34 62-8" fill="none" stroke="#111" stroke-width="13" stroke-linecap="round"/><path d="M272 372q28 10 58 0q-4 34-29 34t-29-34z" fill="#111"/><circle cx="212" cy="390" r="20" fill="#000" opacity=".08"/><circle cx="390" cy="386" r="20" fill="#000" opacity=".08"/><ellipse cx="228" cy="236" rx="30" ry="9" transform="rotate(-25 228 236)" fill="#fff"/></svg></i><span>TWIBBIT</span></div>
+</body>
+</html>

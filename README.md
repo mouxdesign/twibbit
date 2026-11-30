@@ -6,7 +6,7 @@ An open-source UX agent for bitcoin builders, built in public. You hand it to th
 
 **Website and waitlist:** [twibbit.xyz](https://twibbit.xyz) · **Research report on the site:** [twibbit.xyz/research.html](https://twibbit.xyz/research.html)
 
-## Start in three steps
+## Start in four steps
 
 **1. Install.** Run this in your project folder. You need [Node.js](https://nodejs.org). The command uses the open [skills](https://github.com/vercel-labs/skills) installer. This example installs for Claude Code.
 
@@ -21,6 +21,15 @@ Start Twibbit
 ```
 
 **3. Check your brief.** Answer the questions. Twibbit makes a page, `twibbit-brief.html`. Open it and say what is wrong.
+
+**4. Pick a skill.** When your brief is right, choose what to do next. Home, `twibbit-home.html`, shows where you are. Type any of these in your agent:
+
+| Skill | What you get | Type |
+|---|---|---|
+| UX review | Fixes for your screens, beside the Twibbit principles and the Bitcoin Design Guide | `Begin UX review` |
+| Copy | Clearer words for your screens. You choose | `Use the copy skill` |
+| Jobs to be done | What your users are trying to get done | `Use the jobs to be done skill` |
+| Branding (optional) | Three new looks beside your current one | `Use the branding skill` |
 
 ## The research behind it
 
@@ -66,6 +75,7 @@ Prefer one page? Read the [full report](report/full-report.md).
 - `skills/` is where the Twibbit agent and its skill files live. Anyone can propose a new skill or an improvement to an existing one.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to contribute.
 - [`LICENSE`](LICENSE) is MIT. Free and open source.
+- The [Bitcoin Design Guide](https://bitcoin.design/guide/) screens in `skills/ux-review/guide-screens/` are by the Bitcoin Design Community, licensed [CC BY 4.0](skills/ux-review/guide-screens/LICENSE.md).
 
 ## Get involved
 

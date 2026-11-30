@@ -25,7 +25,7 @@ Before writing anything, read `TWIBBIT.md`, and `DESIGN.md` if it exists.
 - Use what the builder already agreed: wording under `## Copy`, the direction under `## Brand`, jobs under `## Jobs to be done` and fixes under `## UX review`. Do not replace an agreed choice. If you think it is wrong, say so as a finding and let the builder decide.
 - If anything is listed under `## To confirm`, ask about it once, in one message, before you start. The builder may skip it.
 - A fact nobody has confirmed stays unconfirmed. That includes every `[X]` and every claim about who can see something, what it costs, how long it takes or what the app is doing. Show it in [brackets] or with a "To confirm" label in mockups and pages. Never present it as agreed.
-- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, and mark the related line "(pending)". When the builder answers, update the line and remove the question.
+- When you save to `TWIBBIT.md`, list each open question once under `## To confirm`, starting with the skill's name ("UX review:", "Copy:", "Jobs to be done:" or "Branding:"), and mark the related line "(pending)". When the builder answers, update the line and remove the question.
 
 ## What to check
 
@@ -77,11 +77,23 @@ Copy [`copy-template.html`](copy-template.html) to `copy-review-[app-name].html`
 
 If you only have text and no screenshot, leave `screens` empty and say why in the finding.
 
-Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Open it beside the conversation if your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
+Some previews show a still page that does not run scripts, so tell the builder: "If the buttons do not appear, open the file in your browser." Say: "Refresh your Twibbit tab, then tap Home → Copy → Open. No tab open? Double click `twibbit-home.html`." Open it for them only if they ask and your tool can show a local HTML file. If it cannot, or you are not sure it worked, give the file link and say how to open it.
 
-Then stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add the chosen wording to `TWIBBIT.md`, marking anything unconfirmed as described in "Carry decisions forward", under a `## Copy` heading, such as the names to use for key things. Do not overwrite other answers.
+Then update Home, stop and wait for the builder to choose. Do not write to `TWIBBIT.md` yet. When they paste the choices line or tell you their picks, add the chosen wording to `TWIBBIT.md`, marking anything unconfirmed as described in "Carry decisions forward", under a `## Copy` heading, such as the names to use for key things. This also applies if they say to use all suggestions. A line with a [bracket] or a `pending` question is not agreed wording: mark it "(pending)" and list its question under `## To confirm`. Do not overwrite other answers.
 
 When you share the page, finish with: "Pick the words you want, then paste the line into the chat." After you save their choices, ask: "Want me to review the whole screen next, or check more copy?"
+
+## Keep Home up to date
+
+`twibbit-home.html` is where the builder moves between skills. Every page has a Home button that opens it. Update Home before you send your message, every time you write your page, save the builder's choices or get an answer to an open question.
+- If it does not exist, copy [`../interview/home-template.html`](../interview/home-template.html) to `twibbit-home.html` in the project root and fill all four tiles from `TWIBBIT.md`.
+- Replace only the JSON in its `data` block. Keep the other tiles as they are.
+- For your skill set `page` to the file you wrote, and set `status` to the first that fits:
+  - `open`: your page is ready but the builder still has to choose something. This applies until you have saved their wording choices.
+  - `confirm`: any line under `## To confirm` starts with your skill's name.
+  - `done`: neither of the above.
+- Only one tile may be `recommended`. If no tile is `open`, give it to the next `new` tile. Otherwise give it to none.
+- Copy the lines under `## To confirm` into `confirm`.
 
 ## Sources
 
