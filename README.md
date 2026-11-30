@@ -64,8 +64,9 @@ Prefer one page? Read the [full report](report/full-report.md).
 
 - **Done:** stage one, the research interviews.
 - **Done:** stage two, processing the interviews into a high-level overview.
-- **In progress:** stage three, building out a [product vision](PRODUCT_VISION.md) and MVP spec.
-- **To do:** stage four, building the MVP and getting it out into the ecosystem.
+- **Done:** stage three, building out a [product vision](PRODUCT_VISION.md) and MVP spec.
+- **Done:** stage four, building the MVP.
+- **In progress:** getting it out into the ecosystem.
 - **To do:** the final stage, iterating on builder feedback.
 
 ## What is in this repo
