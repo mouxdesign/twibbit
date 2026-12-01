@@ -1,4 +1,4 @@
-![We asked 10 bitcoin builders how they really build: Bitcoin Design Guide UXR Research Report](report/cover.png)
+![Twibbit: UX judgment for bitcoin wallet builders. Free and open source.](assets/twibbit-cover.png)
 
 # Twibbit
 
