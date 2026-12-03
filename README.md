@@ -80,7 +80,6 @@ Prefer one page? Read the [full report](report/full-report.md).
 
 ## Get involved
 
-- **Use it:** join the waitlist at [twibbit.xyz](https://twibbit.xyz) and hear the day it lands.
 - **Contribute:** open an issue or a pull request. See [CONTRIBUTING.md](CONTRIBUTING.md). Ideas for skills, corrections and fixes are all welcome.
 - **Follow the thinking:** this work is tracked in public in [Bitcoin Design Guide issue #1221](https://github.com/BitcoinDesign/Guide/issues/1221).
 
