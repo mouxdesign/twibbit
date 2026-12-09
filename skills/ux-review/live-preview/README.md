@@ -9,7 +9,8 @@ python3 serve-live.py /path/to/folder 8080
 Open `http://localhost:8080/your-page.html`. Stop it with Ctrl+C.
 
 - Listens on `127.0.0.1` only, so other computers cannot reach it.
-- Serves only files inside the folder you name.
+- Answers only requests addressed to `localhost` or `127.0.0.1` on that port, and refuses requests sent by other websites. A web page open in your browser cannot read your files through it.
+- Serves only pages and images (`.html`, `.htm`, `.css`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`) inside the folder you name. It does not serve `TWIBBIT.md`, other notes, hidden files or folder listings, and nothing outside the folder, also not through a link.
 - Adds a small refresh script to HTML pages as they are served. Your files on disk are not changed.
 - When the page reloads it starts over, for example a tab selection goes back to the first tab.
 
