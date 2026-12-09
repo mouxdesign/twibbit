@@ -249,5 +249,19 @@ function paint(){const T=targets();dock.innerHTML=NAMES.map((x,i)=>`<button data
 dock.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;s=+b.dataset.step;show(true);scrollTo(0,0)});
 new MutationObserver(paint).observe(app,{childList:true});paint();
 </script>
+<script>
+/* Live update without a server: when ux-review-[app].live.js next to this page gets a new stamp, reload and keep the reader's place.
+   No stamp file on the first check: stop checking, the page stays an ordinary page. */
+(function(){
+ var name=decodeURIComponent(location.pathname.split("/").pop()).replace(/\.html?$/i,"")+".live.js",key="twb-live:"+name,rev=null,live=false;
+ try{var k=JSON.parse(sessionStorage.getItem(key)||"null");if(k){sessionStorage.removeItem(key);s=k.s;Object.assign(S,k.S);show();scrollTo(0,k.y);note("Updated just now")}}catch(e){}
+ function note(t){var b=document.getElementById("twb-live");if(!b){b=document.createElement("div");b.id="twb-live";b.setAttribute("role","status");b.style.cssText="position:fixed;left:18px;bottom:18px;z-index:9;font:600 12px -apple-system,sans-serif;color:#111;background:#eeeee8;border-radius:999px;padding:6px 12px";document.body.appendChild(b)}b.textContent=t;if(t!=="Live")setTimeout(function(){b.textContent="Live"},2500)}
+ function check(){var el=document.createElement("script");el.src=encodeURIComponent(name)+"?t="+Date.now();
+  el.onload=function(){el.remove();var r=window.TWIBBIT_REV;if(!live){live=true;note("Live")}
+   if(rev===null)rev=r;else if(r!==rev){try{sessionStorage.setItem(key,JSON.stringify({s:s,S:S,y:scrollY}))}catch(e){}location.reload()}};
+  el.onerror=function(){el.remove();if(rev===null)clearInterval(timer)};document.head.appendChild(el)}
+ var timer=setInterval(check,1500);check();
+})();
+</script>
 </body>
 </html>

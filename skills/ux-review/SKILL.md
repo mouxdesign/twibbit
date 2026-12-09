@@ -120,7 +120,7 @@ Do not say a wallet is safe, secure or trustworthy. You can only say what a scre
 
 ## Output
 
-Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other output pages, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
+Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other output pages, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Next to it, the scripts also write `ux-review-[app-name].live.js`, a one line stamp that lets an open page update by itself (see "Keep the open page up to date"). The page works without it. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
 
 The file has these parts, in one page, in this order. Use plain words, short sentences and no dashes in prose.
 
@@ -182,17 +182,25 @@ This skill folder holds screens from the Bitcoin Design Guide in `guide-screens/
 
 If no screen fits, add none and say so in `guideNote`. If you cannot run the script, leave `guide` empty and link the Guide page in `guideNote`. Never type image data yourself. A screen is an example, not a source for claims its page does not make. These screens do not change which pages you may cite.
 
+## Keep the open page up to date
+
+The review page updates by itself while it is open, with no server. It checks the stamp file `ux-review-[app-name].live.js` next to it every second or so, and reloads when the stamp changes, keeping the builder on the same step and scroll position. A small "Live" label shows in the corner while it watches.
+
+- `add-screenshot.py` and `add-guide-screens.py` write the stamp for you.
+- After any other save of the page, for example when you change the JSON yourself, run `python3 <skill folder>/mark-updated.py ux-review-[app-name].html`.
+- Never start a server for this, and never put anything in the stamp file but the line the script writes.
+- If the stamp file is missing, for example when the builder sends the page to someone, it works as an ordinary page.
+
 ## Viewing the review
 
-After you write or update `ux-review-[app-name].html`, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open. No tab open? Double click `twibbit-home.html`."
+After you write `ux-review-[app-name].html` the first time, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open. No tab open? Double click `twibbit-home.html`. Keep it open: it updates by itself as I change it." After later changes, say: "Your review page has updated." Do not ask the builder to refresh.
 - If they ask you to open it, use your tool's own way of showing a local HTML file. Do not install anything. Opening the file needs no server.
 - Always give the clickable file link too.
 - Some previews show a still page that does not run scripts. Write a plain message inside the page that shows in that case, "If the buttons do not appear, open this file in your browser.", and say the same in the chat.
 - If your tool cannot show it, or you are not sure it worked, do not say it is open. Suggest the option that fits where they work.
 
 - **Any tool, no setup.** Double click the file to open it in a browser.
-- **A live preview that refreshes as the file changes (Claude Code or any other tool).** This skill folder includes `live-preview/serve-live.py`. **Ask the builder first.** Only if they say yes, run it from the skill folder, for example `python3 .claude/skills/ux-review/live-preview/serve-live.py <folder holding the review> 8080`, give them the link `http://localhost:8080/ux-review-[app-name].html`, and tell them how to stop it (Ctrl+C, or end the process). It listens on this computer only, refuses requests from other websites, and serves only the pages and images in that folder, not notes such as `TWIBBIT.md`. Point it at the folder that holds the review, never at a home folder or a whole project with private files. Never start it without asking.
-- **In Buzz.** Buzz users can add two optional plugins from the Twibbit repo, in `buzz/plugins/`. `twibbit.html-preview` opens a shared HTML file in a side panel beside the conversation. `twibbit.live-preview` opens a `localhost` link in a side panel and works with the live preview above (macOS desktop). The builder installs them in Buzz under Settings, Plugins, Manage plugins. Do not try to install a plugin for them. Say that these plugins are early and optional.
+- **In Buzz.** Buzz users can add two optional plugins from the Twibbit repo, in `buzz/plugins/`. `twibbit.html-preview` opens a shared HTML file in a side panel beside the conversation. `twibbit.live-preview` opens a `localhost` link in a side panel, for builders who run the optional server in `tools/live-preview/` of the Twibbit repo themselves (macOS desktop). This skill does not include or start that server. The builder installs them in Buzz under Settings, Plugins, Manage plugins. Do not try to install a plugin for them. Say that these plugins are early and optional.
 
 Keep this short in the chat: one or two lines on where the review is or how to open it, then do the next step below.
 

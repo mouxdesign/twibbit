@@ -49,6 +49,15 @@ def size_of(data):
     sys.exit("The image must be a PNG, JPEG or WebP file.")
 
 
+def mark_updated(page):
+    """Write the stamp file an open review page watches, so it reloads by itself. Same as mark-updated.py."""
+    import datetime
+    from pathlib import Path
+    page = Path(page)
+    stamp = datetime.datetime.now().isoformat(timespec="milliseconds")
+    page.with_name(page.stem + ".live.js").write_text(f'window.TWIBBIT_REV="{stamp}";\n', encoding="utf-8")
+
+
 def main():
     if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
@@ -85,6 +94,7 @@ def main():
     payload = json.dumps(data, indent=1, ensure_ascii=False).replace("<", "\\u003c")
     html = html[:m.start(2)] + payload + html[m.end(2):]
     open(page, "w", encoding="utf-8").write(html)
+    mark_updated(page)
     print(f"Added the screenshot ({w} x {h}) to screen {screen} with {len(boxes)} outline box(es).")
 
 

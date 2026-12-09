@@ -72,8 +72,18 @@ def main(args):
         data["footer"] = (data.get("footer", "") + " " + CREDIT).strip()
     block = json.dumps(data, indent=1).replace("<", "\\u003c") + "\n"
     review.write_text(html[:match.start(2)] + block + html[match.end(2):], encoding="utf-8")
+    mark_updated(review)
     print(f"Added {len(guide)} Guide screens to {review.name}.")
     return 0
+
+
+def mark_updated(page):
+    """Write the stamp file an open review page watches, so it reloads by itself. Same as mark-updated.py."""
+    import datetime
+    from pathlib import Path
+    page = Path(page)
+    stamp = datetime.datetime.now().isoformat(timespec="milliseconds")
+    page.with_name(page.stem + ".live.js").write_text(f'window.TWIBBIT_REV="{stamp}";\n', encoding="utf-8")
 
 
 if __name__ == "__main__":
