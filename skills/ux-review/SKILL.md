@@ -135,7 +135,8 @@ Do not repeat the same point in two places. Do not add a separate principles lis
 
 The template draws the phones, the numbered outlines, the notes and the two reviews. You only fill in its data. Do not add your own frames, tags, legends or styles, and do not change the template.
 
-- Show today's screen and the fixed screen for each reviewed screen. Use the builder's real colours and exact copy.
+- Show today's screen and the fixed screen for each reviewed screen, side by side. Use the builder's real colours and exact copy.
+- When the builder gave a screenshot, Today is that screenshot, not a sketch, so nothing on the real screen is left out. Add it with the script in "Add the real screenshot". Draw a sketch of Today only when there is no screenshot.
 - A screen is built from `field`, `note`, `hint` and `button` blocks only. If something on the real screen does not fit these, such as a QR code or an icon, describe it in a `hint` block and say the mockup leaves out the picture.
 - Give every block an `id`. List in `ids` each block a change touches, so its number shows on the screen. If a change adds something new, add a block for it.
 - Every change has `principles`, and `guide` where a listed Guide page covers the same point. A change with no principle is shown as an AI suggestion.
@@ -144,18 +145,30 @@ The template draws the phones, the numbered outlines, the notes and the two revi
 
 ### Build the page
 
-Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the principle beside the Guide for each change, the Checks table and the Guide screens.
+Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, Today and Fixed side by side with a switch to see each one alone, the principle beside the Guide for each change, the Checks table and the Guide screens.
 
 | Field | What to write |
 |---|---|
 | `opening` | `headline` (the most important thing) and `sub` |
 | `summary` | `top` (up to three fixes) and `good` |
-| `screens` | `name`, `today`, `fixed`, `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `principles`, `guide`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
+| `screens` | `name`, `today`, `fixed`, `shot` (added by the script, never typed), `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `principles`, `guide`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
 | `principles` | The numbers of the Twibbit principles behind the change, for example `[4, 9]`. Leave empty for an AI suggestion |
 | `guide` | `text`: what a Guide page listed in this skill says about this same point, paraphrased in one or two sentences. `link`: its `label` and `url`. If no listed page covers it, leave `guide` out. Never invent it |
 | `today`, `fixed` | `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`) and `blocks`, each with `id`, `type` (`field` with `label` and `value`, `note` or `hint` with `text`, `button` with `text`). Use the builder's real colours, or the chosen brand in `DESIGN.md` for `fixed` |
 | `footer` | The sketch line, Guide credit and Guide version |
 | top level `guide`, `guideNote` | Leave `guide` as `[]`. The script in "Add the Guide screens" fills it. `guideNote` is one line on why the screens match, or says that none does |
+
+### Add the real screenshot
+
+Do this after you write the page, once for each screen the builder gave you a screenshot of. The fix step then shows the real screen beside your fixed sketch, and the numbered outlines sit on the real screen.
+
+1. Keep the `today` blocks in the data. The same ids name the parts of the real screen, and they are the fallback if the image is missing.
+2. Find the pixel box around each part a note or change points at, as `[left, top, right, bottom]` on the screenshot. Read the image size and look at the image to place them. Give a full row or card, not just its text.
+3. Write them to `boxes.json`, for example `{"notice": [28, 948, 856, 1080], "button": [36, 1780, 862, 1892]}`.
+4. Run `python3 <skill folder>/add-screenshot.py ux-review-[app-name].html 1 <screenshot> boxes.json`, with the screen number from 1, then delete `boxes.json`.
+5. Open the page and check every numbered outline sits on the right part. Fix the boxes and run the script again if one is off.
+
+The image is stored inside the page, so it still opens on its own. Only PNG, JPEG or WebP up to 3 MB. Never type image data yourself. A part that only exists in the fixed design, such as a new row, has no box on Today.
 
 ### Add the Guide screens
 
