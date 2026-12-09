@@ -120,7 +120,7 @@ Do not say a wallet is safe, secure or trustworthy. You can only say what a scre
 
 ## Output
 
-Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other output pages, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
+Produce **one file**: `ux-review-[app-name].html`, saved in the project root. It must be a single, self contained HTML file that opens by double clicking it. No other output pages, no external fonts, images, styles or scripts, and no network requests. A small inline script that moves between screens is allowed. Next to it, the scripts also write `ux-review-[app-name].live.js`, a one line stamp that lets an open page update by itself (see "Keep the open page up to date"). The page works without it. Do not make a separate markdown file or separate pages. Give the builder a short summary in the chat as well.
 
 The file has these parts, in one page, in this order. Use plain words, short sentences and no dashes in prose.
 
@@ -135,7 +135,8 @@ Do not repeat the same point in two places. Do not add a separate principles lis
 
 The template draws the phones, the numbered outlines, the notes and the two reviews. You only fill in its data. Do not add your own frames, tags, legends or styles, and do not change the template.
 
-- Show today's screen and the fixed screen for each reviewed screen. Use the builder's real colours and exact copy.
+- Show today's screen and the fixed screen for each reviewed screen, side by side. Use the builder's real colours and exact copy.
+- When the builder gave a screenshot, Today is that screenshot, not a sketch, so nothing on the real screen is left out. Add it with the script in "Add the real screenshot". Draw a sketch of Today only when there is no screenshot.
 - A screen is built from `field`, `note`, `hint` and `button` blocks only. If something on the real screen does not fit these, such as a QR code or an icon, describe it in a `hint` block and say the mockup leaves out the picture.
 - Give every block an `id`. List in `ids` each block a change touches, so its number shows on the screen. If a change adds something new, add a block for it.
 - Every change has `principles`, and `guide` where a listed Guide page covers the same point. A change with no principle is shown as an AI suggestion.
@@ -144,18 +145,30 @@ The template draws the phones, the numbered outlines, the notes and the two revi
 
 ### Build the page
 
-Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, the Today and Fixed switch, the principle beside the Guide for each change, the Checks table and the Guide screens.
+Copy [`review-template.html`](review-template.html) to `ux-review-[app-name].html` and replace only the JSON in its `data` block. The template already gives one thing per screen, progress bars, tappable notes with numbered outlines, Today and Fixed side by side with a switch to see each one alone, the principle beside the Guide for each change, the Checks table and the Guide screens.
 
 | Field | What to write |
 |---|---|
 | `opening` | `headline` (the most important thing) and `sub` |
 | `summary` | `top` (up to three fixes) and `good` |
-| `screens` | `name`, `today`, `fixed`, `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `principles`, `guide`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
+| `screens` | `name`, `today`, `fixed`, `shot` (added by the script, never typed), `notes` (up to three: `title`, `text`, `ids`), `changes` (numbered: `title`, `why`, `words`, `ids`, `principles`, `guide`, `pending`) and `checks` as [check, before, detail, after, detail] with Pass, Fail or Cannot tell |
 | `principles` | The numbers of the Twibbit principles behind the change, for example `[4, 9]`. Leave empty for an AI suggestion |
 | `guide` | `text`: what a Guide page listed in this skill says about this same point, paraphrased in one or two sentences. `link`: its `label` and `url`. If no listed page covers it, leave `guide` out. Never invent it |
 | `today`, `fixed` | `title`, `theme` (hex colours `bg`, `text`, `header`, `headerText`, `label`, `muted`, `button`, `buttonText`) and `blocks`, each with `id`, `type` (`field` with `label` and `value`, `note` or `hint` with `text`, `button` with `text`). Use the builder's real colours, or the chosen brand in `DESIGN.md` for `fixed` |
 | `footer` | The sketch line, Guide credit and Guide version |
 | top level `guide`, `guideNote` | Leave `guide` as `[]`. The script in "Add the Guide screens" fills it. `guideNote` is one line on why the screens match, or says that none does |
+
+### Add the real screenshot
+
+Do this after you write the page, once for each screen the builder gave you a screenshot of. The fix step then shows the real screen beside your fixed sketch, and the numbered outlines sit on the real screen.
+
+1. Keep the `today` blocks in the data. The same ids name the parts of the real screen, and they are the fallback if the image is missing.
+2. Find the pixel box around each part a note or change points at, as `[left, top, right, bottom]` on the screenshot. Read the image size and look at the image to place them. Give a full row or card, not just its text.
+3. Write them to `boxes.json`, for example `{"notice": [28, 948, 856, 1080], "button": [36, 1780, 862, 1892]}`.
+4. Run `python3 <skill folder>/add-screenshot.py ux-review-[app-name].html 1 <screenshot> boxes.json`, with the screen number from 1, then delete `boxes.json`.
+5. Open the page and check every numbered outline sits on the right part. Fix the boxes and run the script again if one is off.
+
+The image is stored inside the page, so it still opens on its own. Only PNG, JPEG or WebP up to 3 MB. Never type image data yourself. A part that only exists in the fixed design, such as a new row, has no box on Today.
 
 ### Add the Guide screens
 
@@ -169,17 +182,25 @@ This skill folder holds screens from the Bitcoin Design Guide in `guide-screens/
 
 If no screen fits, add none and say so in `guideNote`. If you cannot run the script, leave `guide` empty and link the Guide page in `guideNote`. Never type image data yourself. A screen is an example, not a source for claims its page does not make. These screens do not change which pages you may cite.
 
+## Keep the open page up to date
+
+The review page updates by itself while it is open, with no server. It checks the stamp file `ux-review-[app-name].live.js` next to it every second or so, and reloads when the stamp changes, keeping the builder on the same step and scroll position. A small "Live" label shows in the corner while it watches.
+
+- `add-screenshot.py` and `add-guide-screens.py` write the stamp for you.
+- After any other save of the page, for example when you change the JSON yourself, run `python3 <skill folder>/mark-updated.py ux-review-[app-name].html`.
+- Never start a server for this, and never put anything in the stamp file but the line the script writes.
+- If the stamp file is missing, for example when the builder sends the page to someone, it works as an ordinary page.
+
 ## Viewing the review
 
-After you write or update `ux-review-[app-name].html`, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open. No tab open? Double click `twibbit-home.html`."
+After you write `ux-review-[app-name].html` the first time, say: "Your UX review is ready. Refresh your Twibbit tab, then tap Home → UX review → Open. No tab open? Double click `twibbit-home.html`. Keep it open: it updates by itself as I change it." After later changes, say: "Your review page has updated." Do not ask the builder to refresh.
 - If they ask you to open it, use your tool's own way of showing a local HTML file. Do not install anything. Opening the file needs no server.
 - Always give the clickable file link too.
 - Some previews show a still page that does not run scripts. Write a plain message inside the page that shows in that case, "If the buttons do not appear, open this file in your browser.", and say the same in the chat.
 - If your tool cannot show it, or you are not sure it worked, do not say it is open. Suggest the option that fits where they work.
 
 - **Any tool, no setup.** Double click the file to open it in a browser.
-- **A live preview that refreshes as the file changes (Claude Code or any other tool).** This skill folder includes `live-preview/serve-live.py`. **Ask the builder first.** Only if they say yes, run it from the skill folder, for example `python3 .claude/skills/ux-review/live-preview/serve-live.py <folder holding the review> 8080`, give them the link `http://localhost:8080/ux-review-[app-name].html`, and tell them how to stop it (Ctrl+C, or end the process). It listens on this computer only and serves only that folder. Never start it without asking.
-- **In Buzz.** Buzz users can add two optional plugins from the Twibbit repo, in `buzz/plugins/`. `twibbit.html-preview` opens a shared HTML file in a side panel beside the conversation. `twibbit.live-preview` opens a `localhost` link in a side panel and works with the live preview above (macOS desktop). The builder installs them in Buzz under Settings, Plugins, Manage plugins. Do not try to install a plugin for them. Say that these plugins are early and optional.
+- **In Buzz.** Buzz users can add two optional plugins from the Twibbit repo, in `buzz/plugins/`. `twibbit.html-preview` opens a shared HTML file in a side panel beside the conversation. `twibbit.live-preview` opens a `localhost` link in a side panel, for builders who run the optional server in `tools/live-preview/` of the Twibbit repo themselves (macOS desktop). This skill does not include or start that server. The builder installs them in Buzz under Settings, Plugins, Manage plugins. Do not try to install a plugin for them. Say that these plugins are early and optional.
 
 Keep this short in the chat: one or two lines on where the review is or how to open it, then do the next step below.
 

@@ -111,9 +111,9 @@ Wait for the builder to say it is right. Do not route until they do. If they cor
 
 ### Offer the Buzz live preview
 
-If the builder answered yes to question 13, point them to the Twibbit live preview plugin before routing. Say in two or three plain sentences: `twibbit.live-preview` is an optional Buzz plugin in `buzz/plugins/` of the Twibbit repo. It opens a `localhost` link in a side panel beside the conversation, so the `ux-review` page refreshes as it is written (macOS desktop). They install it in Buzz under Settings, Plugins, Manage plugins. Say that the plugin is early and optional. If they want something simpler, mention `twibbit.html-preview`, which opens a shared HTML file in a side panel without the live refresh.
+If the builder answered yes to question 13, point them to the Twibbit preview plugins before routing. Say in two or three plain sentences: `twibbit.html-preview` is an optional Buzz plugin in `buzz/plugins/` of the Twibbit repo. It opens a shared HTML file in a side panel beside the conversation. They install it in Buzz under Settings, Plugins, Manage plugins. Say that the plugin is early and optional. If they already run the optional preview server from `tools/live-preview/` of the Twibbit repo, mention `twibbit.live-preview`, which opens its `localhost` link in a side panel (macOS desktop).
 
-Do not try to install a plugin for them. Do not start the live preview server now. The `ux-review` skill asks before it starts it. If the answer is no, say nothing about the plugins. Keep it to one short message, then carry on to routing.
+Do not try to install a plugin for them. Never start a server. The UX review page updates by itself when it is open, with no server. If the answer is no, say nothing about the plugins. Keep it to one short message, then carry on to routing.
 
 ### Route the builder
 

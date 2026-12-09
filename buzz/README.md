@@ -5,7 +5,7 @@ Two small plugins for builders who work in the [Buzz](https://buzz.relay.nostrve
 | Plugin | What it does |
 |---|---|
 | `plugins/twibbit.html-preview` | Click a shared `.html` file and it opens in a side panel beside the conversation, in a locked frame with scripts off. |
-| `plugins/twibbit.live-preview` | Click a `http://localhost` link and it opens in a side panel with an address bar and Reload. macOS desktop only. Pair it with `skills/ux-review/live-preview/serve-live.py` to reload as files change. |
+| `plugins/twibbit.live-preview` | Click a `http://localhost` link and it opens in a side panel with an address bar and Reload. macOS desktop only. Pair it with the optional server in `tools/live-preview/` to reload as files change. The UX review page also updates by itself when opened as a file, with no server. |
 
 Both ask for no host access (their manifests have no `host` key).
 
